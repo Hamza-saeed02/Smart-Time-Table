@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 355" role="img" aria-label="Mean best soft penalty across seeds">
+<rect width="720" height="355" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#16343b">
+<text x="48" y="27" font-size="17" font-weight="bold">Bahria real — mean best soft penalty</text>
+<text x="48" y="48" font-size="12">Lower is better · progress normalized to each search budget</text>
+<path d="M70 66V260H679" stroke="#657d82" fill="none"/>
+<path d="M70 260.0H679" stroke="#e5eded"/>
+<text x="29" y="264.0" font-size="11">10.52</text>
+<path d="M70 212.5H679" stroke="#e5eded"/>
+<text x="29" y="216.5" font-size="11">11.00</text>
+<path d="M70 165.0H679" stroke="#e5eded"/>
+<text x="29" y="169.0" font-size="11">11.47</text>
+<path d="M70 117.5H679" stroke="#e5eded"/>
+<text x="29" y="121.5" font-size="11">11.94</text>
+<path d="M70 70.0H679" stroke="#e5eded"/>
+<text x="29" y="74.0" font-size="11">12.42</text>
+<path d="M70 82.1H679" stroke="#596871" stroke-dasharray="5 4"/>
+<polyline stroke="#176858" stroke-width="2.4" fill="none" points="70.00,82.06 100.45,114.43 130.90,123.71 161.35,125.89 191.80,131.85 222.25,131.85 252.70,135.70 283.15,140.72 313.60,145.18 344.05,147.18 374.50,152.37 404.95,154.92 435.40,158.11 465.85,163.21 496.30,169.08 526.75,170.74 557.20,170.74 587.65,173.80 618.10,176.08 648.55,178.82 679.00,181.88"/>
+<text x="48" y="320" fill="#176858" font-size="12">GA</text>
+<polyline stroke="#8352a5" stroke-width="2.4" fill="none" points="70.00,82.06 100.45,86.25 130.90,92.39 161.35,98.70 191.80,106.71 222.25,113.52 252.70,123.17 283.15,127.11 313.60,134.85 344.05,137.79 374.50,143.81 404.95,151.04 435.40,163.50 465.85,177.41 496.30,186.93 526.75,193.87 557.20,200.60 587.65,207.68 618.10,213.11 648.55,219.29 679.00,229.50"/>
+<text x="211" y="320" fill="#8352a5" font-size="12">SA</text>
+<polyline stroke="#558b84" stroke-width="2.4" fill="none" points="70.00,82.06 100.45,114.02 130.90,121.64 161.35,128.09 191.80,129.43 222.25,129.43 252.70,131.59 283.15,131.59 313.60,131.59 344.05,131.59 374.50,131.59 404.95,131.59 435.40,131.59 465.85,131.59 496.30,131.59 526.75,131.59 557.20,131.59 587.65,131.59 618.10,131.59 648.55,131.59 679.00,131.59"/>
+<text x="374" y="320" fill="#558b84" font-size="12">GA without mutation</text>
+<polyline stroke="#b48a49" stroke-width="2.4" fill="none" points="70.00,82.06 100.45,87.13 130.90,96.33 161.35,107.60 191.80,120.45 222.25,127.91 252.70,143.03 283.15,153.58 313.60,161.58 344.05,168.95 374.50,175.09 404.95,185.05 435.40,189.61 465.85,198.79 496.30,208.09 526.75,214.24 557.20,220.97 587.65,225.59 618.10,233.18 648.55,239.39 679.00,247.94"/>
+<text x="537" y="320" fill="#b48a49" font-size="12">SA faster cooling</text>
+<text x="65" y="281" font-size="11">0%</text><text x="650" y="281" font-size="11">100%</text>
+<text x="48" y="340" font-size="11">Dashed line: existing constructor</text>
+</g></svg>

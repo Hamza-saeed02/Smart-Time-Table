@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Timetable Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#run" class="brand" id="brand">Timetable Studio<span>University scheduling</span></a>
+      <nav aria-label="Main navigation">
+        <button type="button" class="nav-link current" id="nav-run" aria-current="page">Run</button>
+        <button type="button" class="nav-link" id="nav-profiles">Profiles</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="run-screen" aria-labelledby="run-heading">
+      <header class="hero">
+        <div><p class="eyebrow">Scheduling workspace</p><h1 id="run-heading">Build a timetable</h1>
+          <p>Choose a section to start. Every run schedules the full term to check shared resources.</p></div>
+        <div class="context"><span>ACTIVE PROFILE</span><strong id="profile-context">Loading…</strong><small id="profile-revision"></small></div>
+      </header>
+      <div class="workspace">
+        <form id="run-form" class="panel" aria-label="Generate or repair a timetable">
+          <div class="section-heading"><div><p class="eyebrow">01 · SETUP</p><h2>Run settings</h2></div></div>
+          <div class="fields">
+            <label>Programme<select id="programme" required></select></label>
+            <label>Semester<select id="semester" required></select></label>
+            <label>Section<select id="section" required></select></label>
+            <label>Algorithm<select id="algorithm">
+              <option value="initial">Initial scheduler</option>
+              <option value="ga">Genetic Algorithm (GA)</option>
+              <option value="sa">Simulated Annealing (SA)</option>
+            </select></label>
+          </div>
+          <details class="settings">
+            <summary>Calendar and optimization settings</summary>
+            <div class="fields">
+              <label>Week of (Monday)<input id="week-of" type="date"></label>
+              <label data-search hidden>Random seed<input id="seed" type="number" value="42" min="0" max="4294967295" step="1"></label>
+              <label data-search hidden><span id="iteration-label">Search steps</span><input id="iterations" type="number" value="40" min="0" max="5000" step="1"></label>
+              <label data-ga hidden>Population<input id="population" type="number" value="10" min="2" max="60" step="1"></label>
+              <label data-ga hidden>Mutation rate<input id="mutation" type="number" value="0.45" min="0" max="1" step="any"></label>
+              <label data-sa hidden>Temperature<input id="temperature" type="number" value="1" min="0.000001" step="any"></label>
+              <label data-sa hidden>Cooling rate<input id="cooling" type="number" value="0.96" min="0" max="1" step="any"></label>
+            </div>
+            <p class="hint">Leave the date blank for a weekly template. Set weights to zero to turn off individual soft penalties.</p>
+            <div id="weight-fields" class="fields"></div>
+          </details>
+          <div class="actions"><button type="submit" class="primary" id="generate" value="generate">Generate timetable</button></div>
+          <details id="repair-settings" class="settings">
+            <summary>Repair an existing timetable</summary>
+            <p class="hint">Start from the published timetable or a saved revision. The solver prioritizes preserving existing meetings.</p>
+            <div class="fields">
+              <label>Baseline<select id="baseline"></select></label>
+              <label>Exception<select id="exception-kind"><option value="">None</option><option value="teacher">Teacher unavailable</option><option value="room">Room closed</option></select></label>
+              <label data-exception hidden>Teacher or room<select id="exception-id"></select></label>
+              <label data-exception hidden>Unavailable period<select id="exception-period"></select></label>
+            </div>
+            <button type="submit" class="secondary" id="repair" value="repair">Repair timetable</button>
+          </details>
+        </form>
+        <aside class="panel revisions" aria-labelledby="revision-heading">
+          <p class="eyebrow">02 · HISTORY</p><h2 id="revision-heading">Saved timetables</h2>
+          <p class="hint">Open a snapshot or use it as a baseline for a new revision.</p>
+          <label>Revision<select id="revision-list"></select></label>
+          <div class="actions"><button type="button" class="secondary" id="load-revision">Load revision</button></div>
+          <form id="save-form" hidden>
+            <label>Save this result as<input id="revision-name" maxlength="100" required placeholder="e.g. Fall 2026 pilot timetable"></label>
+            <button type="submit" class="secondary">Save revision</button>
+          </form>
+        </aside>
+      </div>
+      <section id="results" class="panel results" aria-live="polite" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">03 · RESULTS</p><h2 id="result-title">Timetable</h2><p class="hint" id="result-meta"></p></div>
+          <a class="button secondary" id="export" download="timetable.csv" hidden>Export CSV</a>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="fields schedule-filters" id="filters" hidden>
+          <label>Section view<select id="filter-group"></select></label>
+          <label>Teacher view<select id="filter-teacher"></select></label>
+        </div>
+        <div id="schedule" class="schedule" aria-label="Timetable grouped by day"></div>
+        <details id="validation-panel" class="settings"><summary>Validation, conflicts and changes</summary><div id="validation"></div></details>
+        <details id="score-panel" class="settings"><summary>Optimization scores and convergence</summary><div id="scores"></div><div id="convergence"></div></details>
+        <details id="curriculum-panel" class="settings"><summary>Selected section curriculum</summary><div id="curriculum"></div></details>
+      </section>
+    </section>
+    <section id="profiles-screen" aria-labelledby="profiles-heading" hidden>
+      <header class="hero"><div><p class="eyebrow">Universities and terms</p><h1 id="profiles-heading">Profiles</h1>
+        <p>Switch institutions or manage a saved term. The Run screen uses the active profile automatically.</p></div></header>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="switch-heading">
+          <h2 id="switch-heading">Saved profiles</h2>
+          <div class="fields"><label>Institution<select id="institution"></select></label><label>Term profile<select id="profile-list"></select></label></div>
+          <p class="hint" id="selected-profile-info"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="use-profile">Use profile</button>
+            <button type="button" class="secondary" id="default-profile">Set default</button>
+            <button type="button" class="secondary" id="edit-profile">Edit configuration</button>
+            <button type="button" class="secondary danger" id="delete-profile">Delete</button>
+          </div>
+          <form id="profile-editor" hidden>
+            <h3>Edit canonical JSON</h3>
+            <label>Audit note<input id="audit-note" required></label>
+            <label>Dataset<textarea id="edit-dataset" rows="7" required spellcheck="false"></textarea></label>
+            <label>Policies<textarea id="edit-policies" rows="5" required spellcheck="false"></textarea></label>
+            <label>Curriculum<textarea id="edit-curriculum" rows="5" required spellcheck="false"></textarea></label>
+            <button type="submit" class="primary">Save correction</button>
+          </form>
+          <details class="settings"><summary>Recover a damaged profile</summary>
+            <form id="recover-form"><label>Profile ID<input id="recover-id" placeholder="institution/term" required></label>
+              <button type="submit" class="secondary">Recover last valid revision</button></form>
+          </details>
+        </section>
+        <form id="import-form" class="panel" aria-label="Import a new profile">
+          <h2>Import a new profile</h2><p class="hint">Upload the canonical JSON documents for one institution and term.</p>
+          <label>Dataset JSON<input id="dataset-file" type="file" accept=".json,application/json" required></label>
+          <label>Policies JSON<input id="policies-file" type="file" accept=".json,application/json" required></label>
+          <label>Curriculum JSON (optional)<input id="curriculum-file" type="file" accept=".json,application/json"></label>
+          <button type="submit" class="primary">Import profile</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Local timetable workspace<span>Hard constraints are checked on every final timetable.</span></footer>
+</body>
+</html>

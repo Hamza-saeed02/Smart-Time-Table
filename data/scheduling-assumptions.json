@@ -1,0 +1,3347 @@
+{
+  "schema_version": 1,
+  "workbook_sha256": "e83860e8a4cb1347672afb8eef4a4103e2681cfb7f3b58137dfa1288f1c54e19",
+  "room_compatibility": {
+    "source_classification": "REAL",
+    "status": "CONFIRMED_PROJECT_REQUIREMENT",
+    "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+    "room_type_by_session_type": {
+      "LECTURE": "LECTURE",
+      "LAB": "LAB"
+    }
+  },
+  "calendar": {
+    "source_classification": "ASSUMED",
+    "approved_teaching_slots": null,
+    "friday_prayer_window": null,
+    "csp_event_windows": null,
+    "period_start_spacing_minutes": 60,
+    "single_period_elapsed_minutes": 55,
+    "slots": [
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-08:30",
+        "weekday": "Mon",
+        "start": "08:30",
+        "end": "09:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-09:30",
+        "weekday": "Mon",
+        "start": "09:30",
+        "end": "10:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-10:30",
+        "weekday": "Mon",
+        "start": "10:30",
+        "end": "11:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-11:30",
+        "weekday": "Mon",
+        "start": "11:30",
+        "end": "12:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-12:30",
+        "weekday": "Mon",
+        "start": "12:30",
+        "end": "13:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-13:30",
+        "weekday": "Mon",
+        "start": "13:30",
+        "end": "14:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-14:30",
+        "weekday": "Mon",
+        "start": "14:30",
+        "end": "15:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-15:30",
+        "weekday": "Mon",
+        "start": "15:30",
+        "end": "16:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-16:30",
+        "weekday": "Mon",
+        "start": "16:30",
+        "end": "17:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-17:30",
+        "weekday": "Mon",
+        "start": "17:30",
+        "end": "18:25",
+        "eligibility": "ALLIED_ONLY"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Mon-18:30",
+        "weekday": "Mon",
+        "start": "18:30",
+        "end": "19:25",
+        "eligibility": "ALLIED_ONLY"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-08:30",
+        "weekday": "Tue",
+        "start": "08:30",
+        "end": "09:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-09:30",
+        "weekday": "Tue",
+        "start": "09:30",
+        "end": "10:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-10:30",
+        "weekday": "Tue",
+        "start": "10:30",
+        "end": "11:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-11:30",
+        "weekday": "Tue",
+        "start": "11:30",
+        "end": "12:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-12:30",
+        "weekday": "Tue",
+        "start": "12:30",
+        "end": "13:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-13:30",
+        "weekday": "Tue",
+        "start": "13:30",
+        "end": "14:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-14:30",
+        "weekday": "Tue",
+        "start": "14:30",
+        "end": "15:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-15:30",
+        "weekday": "Tue",
+        "start": "15:30",
+        "end": "16:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Tue-16:30",
+        "weekday": "Tue",
+        "start": "16:30",
+        "end": "17:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-08:30",
+        "weekday": "Wed",
+        "start": "08:30",
+        "end": "09:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-09:30",
+        "weekday": "Wed",
+        "start": "09:30",
+        "end": "10:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-10:30",
+        "weekday": "Wed",
+        "start": "10:30",
+        "end": "11:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-11:30",
+        "weekday": "Wed",
+        "start": "11:30",
+        "end": "12:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-12:30",
+        "weekday": "Wed",
+        "start": "12:30",
+        "end": "13:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-13:30",
+        "weekday": "Wed",
+        "start": "13:30",
+        "end": "14:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-14:30",
+        "weekday": "Wed",
+        "start": "14:30",
+        "end": "15:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-15:30",
+        "weekday": "Wed",
+        "start": "15:30",
+        "end": "16:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-16:30",
+        "weekday": "Wed",
+        "start": "16:30",
+        "end": "17:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-17:30",
+        "weekday": "Wed",
+        "start": "17:30",
+        "end": "18:25",
+        "eligibility": "ALLIED_ONLY"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Wed-18:30",
+        "weekday": "Wed",
+        "start": "18:30",
+        "end": "19:25",
+        "eligibility": "ALLIED_ONLY"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-08:30",
+        "weekday": "Thu",
+        "start": "08:30",
+        "end": "09:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-09:30",
+        "weekday": "Thu",
+        "start": "09:30",
+        "end": "10:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-10:30",
+        "weekday": "Thu",
+        "start": "10:30",
+        "end": "11:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-11:30",
+        "weekday": "Thu",
+        "start": "11:30",
+        "end": "12:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-12:30",
+        "weekday": "Thu",
+        "start": "12:30",
+        "end": "13:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-13:30",
+        "weekday": "Thu",
+        "start": "13:30",
+        "end": "14:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-14:30",
+        "weekday": "Thu",
+        "start": "14:30",
+        "end": "15:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-15:30",
+        "weekday": "Thu",
+        "start": "15:30",
+        "end": "16:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Thu-16:30",
+        "weekday": "Thu",
+        "start": "16:30",
+        "end": "17:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-08:30",
+        "weekday": "Fri",
+        "start": "08:30",
+        "end": "09:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-09:30",
+        "weekday": "Fri",
+        "start": "09:30",
+        "end": "10:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-10:30",
+        "weekday": "Fri",
+        "start": "10:30",
+        "end": "11:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-11:30",
+        "weekday": "Fri",
+        "start": "11:30",
+        "end": "12:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-14:30",
+        "weekday": "Fri",
+        "start": "14:30",
+        "end": "15:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-15:30",
+        "weekday": "Fri",
+        "start": "15:30",
+        "end": "16:25",
+        "eligibility": "ALL_GROUPS"
+      },
+      {
+        "source_classification": "ASSUMED",
+        "id": "Fri-16:30",
+        "weekday": "Fri",
+        "start": "16:30",
+        "end": "17:25",
+        "eligibility": "ALL_GROUPS"
+      }
+    ]
+  },
+  "room_settings": [
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "B1",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": "Basement",
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "B2",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": "Basement",
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "E-L",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "F2",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "F3",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "F4",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "F5",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "FT4",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "FT5",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "FT7",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "NW-L",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": "Networking Lab",
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "PL1",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": "Programming Lab",
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "PL2",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": "Programming Lab",
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "SL1",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": "Systems Lab",
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "SL2",
+      "room_type": "LAB",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": "Systems Lab",
+      "lab_function": "GENERAL_PURPOSE_COMPUTER_LAB",
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    },
+    {
+      "source_classification": "ASSUMED",
+      "room_code": "T6",
+      "room_type": "LECTURE",
+      "classification_basis": "CONFIRMED_PROJECT_SPECIFICATION",
+      "lab_label": null,
+      "lab_function": null,
+      "location": null,
+      "building": null,
+      "capacity": 45,
+      "capacity_provenance": "ASSUMED",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      }
+    }
+  ],
+  "group_sizes": [
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-003",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-013",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-023",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-032",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-041",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-050",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-059",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-068",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-077",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-087",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-096",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "SEC-105",
+      "student_count": 45
+    },
+    {
+      "source_classification": "ASSUMED",
+      "attendance_group_id": "ALLIED-113",
+      "student_count": 45
+    }
+  ],
+  "teacher_profiles": [
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T001",
+      "primary_label_id": "T001",
+      "label_ids": [
+        "T001"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T002",
+      "primary_label_id": "T002",
+      "label_ids": [
+        "T002",
+        "T043"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Shortened label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T003",
+      "primary_label_id": "T003",
+      "label_ids": [
+        "T003"
+      ],
+      "identity_status": "UNRESOLVED_COMPOSITE_LABEL",
+      "identity_note": "Workbook does not identify what ODL/ denotes.",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T004",
+      "primary_label_id": "T004",
+      "label_ids": [
+        "T004"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T005",
+      "primary_label_id": "T005",
+      "label_ids": [
+        "T005"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T006",
+      "primary_label_id": "T006",
+      "label_ids": [
+        "T006"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T008",
+      "primary_label_id": "T008",
+      "label_ids": [
+        "T008"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T009",
+      "primary_label_id": "T009",
+      "label_ids": [
+        "T009",
+        "T007"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Letter-order variant",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T010",
+      "primary_label_id": "T010",
+      "label_ids": [
+        "T010"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T011",
+      "primary_label_id": "T011",
+      "label_ids": [
+        "T011"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T012",
+      "primary_label_id": "T012",
+      "label_ids": [
+        "T012"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T013",
+      "primary_label_id": "T013",
+      "label_ids": [
+        "T013"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T014",
+      "primary_label_id": "T014",
+      "label_ids": [
+        "T014",
+        "T046"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "First-name-only label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T015",
+      "primary_label_id": "T015",
+      "label_ids": [
+        "T015"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T016",
+      "primary_label_id": "T016",
+      "label_ids": [
+        "T016"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T017",
+      "primary_label_id": "T017",
+      "label_ids": [
+        "T017",
+        "T045"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "First-name-only label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T018",
+      "primary_label_id": "T018",
+      "label_ids": [
+        "T018",
+        "T022"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Shortened label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T019",
+      "primary_label_id": "T019",
+      "label_ids": [
+        "T019",
+        "T023"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Shortened label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T020",
+      "primary_label_id": "T020",
+      "label_ids": [
+        "T020"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T021",
+      "primary_label_id": "T021",
+      "label_ids": [
+        "T021",
+        "T031"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Omitted initial",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T024",
+      "primary_label_id": "T024",
+      "label_ids": [
+        "T024"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T025",
+      "primary_label_id": "T025",
+      "label_ids": [
+        "T025"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T027",
+      "primary_label_id": "T027",
+      "label_ids": [
+        "T027"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T028",
+      "primary_label_id": "T028",
+      "label_ids": [
+        "T028"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T029",
+      "primary_label_id": "T029",
+      "label_ids": [
+        "T029"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T030",
+      "primary_label_id": "T030",
+      "label_ids": [
+        "T030"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T032",
+      "primary_label_id": "T032",
+      "label_ids": [
+        "T032"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T033",
+      "primary_label_id": "T033",
+      "label_ids": [
+        "T033",
+        "T026"
+      ],
+      "identity_status": "PROVISIONAL_ALIAS_GROUP",
+      "identity_note": "Shortened label",
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T034",
+      "primary_label_id": "T034",
+      "label_ids": [
+        "T034"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T035",
+      "primary_label_id": "T035",
+      "label_ids": [
+        "T035"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T036",
+      "primary_label_id": "T036",
+      "label_ids": [
+        "T036"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T037",
+      "primary_label_id": "T037",
+      "label_ids": [
+        "T037"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T038",
+      "primary_label_id": "T038",
+      "label_ids": [
+        "T038"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T039",
+      "primary_label_id": "T039",
+      "label_ids": [
+        "T039"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T040",
+      "primary_label_id": "T040",
+      "label_ids": [
+        "T040"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T041",
+      "primary_label_id": "T041",
+      "label_ids": [
+        "T041"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T042",
+      "primary_label_id": "T042",
+      "label_ids": [
+        "T042"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "id": "REAL-T044",
+      "primary_label_id": "T044",
+      "label_ids": [
+        "T044"
+      ],
+      "identity_status": "WORKBOOK_LABEL",
+      "identity_note": null,
+      "availability": {
+        "source_classification": "ASSUMED",
+        "default": "ALL_PERMITTED_SLOTS",
+        "unavailable_slot_ids": []
+      },
+      "preferences": null
+    }
+  ],
+  "observed_timing": [
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F4",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G5",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F6",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H6",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H7",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F8",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G9",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I9",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F10",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I11",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F12",
+      "start": "13:30",
+      "end": "14:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H12",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I14",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H15",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F16",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I16",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G17",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H18",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G19",
+      "start": "09:30",
+      "end": "10:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I19",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F20",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I21",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F22",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H22",
+      "start": "13:30",
+      "end": "14:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I24",
+      "start": "15:30",
+      "end": "16:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J24",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F25",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H26",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I26",
+      "start": "14:30",
+      "end": "15:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G27",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J27",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G28",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F29",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H30",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G31",
+      "start": "12:30",
+      "end": "13:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I31",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H33",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I33",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H34",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G35",
+      "start": "13:30",
+      "end": "14:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I35",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G36",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F37",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F38",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G38",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G39",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I40",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F42",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G42",
+      "start": "13:30",
+      "end": "14:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G43",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H44",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J44",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F45",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F46",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F47",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G47",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J48",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H49",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H51",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J51",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G52",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I52",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I53",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G54",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I55",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H56",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J56",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G57",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H58",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J58",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I60",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J60",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F61",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G61",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G62",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I62",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F63",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J64",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I65",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I66",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J66",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F67",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F69",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H69",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F70",
+      "start": "15:30",
+      "end": "16:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H70",
+      "start": "09:30",
+      "end": "11:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F71",
+      "start": "13:30",
+      "end": "15:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I71",
+      "start": "14:30",
+      "end": "15:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H72",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F73",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J74",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F75",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I75",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I76",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J78",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G79",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G80",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G81",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F82",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F83",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J84",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-J85",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F86",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H86",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F89",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H90",
+      "start": "11:30",
+      "end": "14:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F91",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G91",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F92",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F93",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G94",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G95",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I98",
+      "start": "14:30",
+      "end": "16:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I99",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H100",
+      "start": "12:30",
+      "end": "14:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I100",
+      "start": "13:30",
+      "end": "14:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-I101",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H102",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G103",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H104",
+      "start": "08:30",
+      "end": "11:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F107",
+      "start": "11:30",
+      "end": "12:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H107",
+      "start": "10:30",
+      "end": "12:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G108",
+      "start": "15:30",
+      "end": "16:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H108",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G109",
+      "start": "11:30",
+      "end": "13:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H110",
+      "start": "14:30",
+      "end": "17:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F111",
+      "start": "08:30",
+      "end": "09:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G111",
+      "start": "13:30",
+      "end": "15:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F112",
+      "start": "10:30",
+      "end": "11:25",
+      "elapsed_minutes": 55,
+      "period_count": 1
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-G112",
+      "start": "08:30",
+      "end": "10:25",
+      "elapsed_minutes": 115,
+      "period_count": 2
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-F114",
+      "start": "16:30",
+      "end": "19:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    },
+    {
+      "source_classification": "ASSUMED",
+      "session_id": "M-H115",
+      "start": "16:30",
+      "end": "19:25",
+      "elapsed_minutes": 175,
+      "period_count": 3
+    }
+  ],
+  "contact_requirements": [
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-004",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-005",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-006",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-007",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-008",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-009",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-010",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-011",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-012",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-014",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-015",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-016",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-017",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-018",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-019",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-020",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-021",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-022",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-024",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-025",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-026",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-027",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-028",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-029",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-030",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-031",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-033",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-034",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-035",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-036",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-037",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-038",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-039",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-040",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-042",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-043",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-044",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-045",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-046",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-047",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-048",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-049",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-051",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-052",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-053",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-054",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-055",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-056",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-057",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-058",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-060",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-061",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-062",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-063",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-064",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-065",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-066",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-067",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-069",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-070",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-071",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-072",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-073",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-074",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-075",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-076",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-078",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-079",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-080",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-081",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-082",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-083",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-084",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-085",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-086",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-088",
+      "basis": "AWAITING_PROJECT_CONTACT_RULE",
+      "session_lengths_periods": null,
+      "observed_elapsed_minutes": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-089",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-090",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-091",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-092",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-093",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-094",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-095",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-097",
+      "basis": "AWAITING_PROJECT_CONTACT_RULE",
+      "session_lengths_periods": null,
+      "observed_elapsed_minutes": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-098",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-099",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-100",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2,
+        1
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-101",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-102",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-103",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-104",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-106",
+      "basis": "AWAITING_PROJECT_CONTACT_RULE",
+      "session_lengths_periods": null,
+      "observed_elapsed_minutes": null
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-107",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-108",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-109",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        2
+      ],
+      "observed_elapsed_minutes": 115
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-110",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-111",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-112",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        1,
+        2
+      ],
+      "observed_elapsed_minutes": 170
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-114",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    },
+    {
+      "source_classification": "ASSUMED",
+      "offering_id": "O-115",
+      "basis": "OBSERVED_SESSION_LENGTHS",
+      "session_lengths_periods": [
+        3
+      ],
+      "observed_elapsed_minutes": 175
+    }
+  ]
+}

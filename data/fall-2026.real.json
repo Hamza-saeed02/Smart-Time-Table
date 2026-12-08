@@ -1,0 +1,5390 @@
+{
+  "schema_version": 1,
+  "dataset": "FALL_2026_REAL",
+  "source": {
+    "source_classification": "REAL",
+    "file": "BS(CS) Timetable Fall 2026.xlsx",
+    "sheet": "BSCS",
+    "populated_range": "A1:K115",
+    "sha256": "e83860e8a4cb1347672afb8eef4a4103e2681cfb7f3b58137dfa1288f1c54e19"
+  },
+  "source_rows": [
+    {
+      "source_classification": "REAL",
+      "row": 1,
+      "cells": {
+        "A": "BSCS Time Table Fall  2026                                                                                              "
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 2,
+      "cells": {
+        "A": "Course Code",
+        "B": "Course Title",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 3,
+      "cells": {
+        "B": "Semester 1 A (Fall 2026 Intake) (50th ACM)"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 4,
+      "cells": {
+        "A": "CSC 114",
+        "B": "Introduction to Information & Communication Technology",
+        "C": "R",
+        "D": 2,
+        "E": "Mr. Husnain Iqbal",
+        "F": "8:30-10:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 5,
+      "cells": {
+        "A": "CSL 114",
+        "B": "Introduction to Information & Communication Technology Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Husnain Iqbal",
+        "G": "8:30-11:25(NW-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 6,
+      "cells": {
+        "A": "CSC 113",
+        "B": "Computer Programming",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Mehreen Tariq",
+        "F": "10:30-11:25(F5)",
+        "H": "9:30-11:25(FT7)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 7,
+      "cells": {
+        "A": "CSL 113",
+        "B": "Computer Programming Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Mehreen Tariq",
+        "H": "11:30-2:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 8,
+      "cells": {
+        "A": "ISL 101",
+        "B": "Islamic Studies/Ethics",
+        "C": "R",
+        "D": 2,
+        "E": "ODL/ Mr. Humaid Atif",
+        "F": "2:30-4:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 9,
+      "cells": {
+        "A": "GSC 221 ",
+        "B": "Discrete Mathematics ",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Sadia Akhter",
+        "G": "11:30-12:25(B1)",
+        "I": "2:30-4:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 10,
+      "cells": {
+        "A": "GSC 114 ",
+        "B": "Applied Physics",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Fatima Siddiqui",
+        "F": "11:30-1:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 11,
+      "cells": {
+        "A": "GSL 113",
+        "B": "Applied physics Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Dr. Fatima Siddiqui",
+        "I": "11:30-2:25(E-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 12,
+      "cells": {
+        "A": "ENG 101",
+        "B": "Functional English",
+        "C": "V",
+        "D": 3,
+        "E": "Ms. Nosheen Hussain",
+        "F": "1:30-2:25(F3)",
+        "H": "2:30-4:25(FT4)",
+        "K": "course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 13,
+      "cells": {
+        "A": " ",
+        "B": "Semester 1 B (Fall 2026 Intake)",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 14,
+      "cells": {
+        "A": "CSC 114",
+        "B": "Introduction to Information & Communication Technology",
+        "C": "R",
+        "D": 2,
+        "E": "Mr. Rizwan Kahlid",
+        "I": "12:30-2:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 15,
+      "cells": {
+        "A": "CSL 114",
+        "B": "Introduction to Information & Communication Technology Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Rizwan Kahlid",
+        "H": "2:30-5:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 16,
+      "cells": {
+        "A": "CSC 113",
+        "B": "Computer Programming",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Husnain Iqbal",
+        "F": "11:30-12:25(B1)",
+        "I": "10:30-12:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 17,
+      "cells": {
+        "A": "CSL 113",
+        "B": "Computer Programming Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Mehreen Tariq",
+        "G": "11:30-2:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 18,
+      "cells": {
+        "A": "ISL 101",
+        "B": "Islamic Studies/Ethics",
+        "C": "R",
+        "D": 2,
+        "E": "ODL/ Mr. Humaid Atif",
+        "H": "10:30-12:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 19,
+      "cells": {
+        "A": "GSC 221 ",
+        "B": "Discrete Mathematics ",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Sadia Akhter",
+        "G": "9:30-10:25(FT5)",
+        "I": "8:30-10:25(FT7)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 20,
+      "cells": {
+        "A": "GSC 114 ",
+        "B": "Applied Physics",
+        "C": "V",
+        "D": 2,
+        "E": "Mr. Umar Hameed",
+        "F": "9:30-11:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 21,
+      "cells": {
+        "A": "GSL 113",
+        "B": "Applied physics Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Dr. Fatima Siddiqui",
+        "I": "2:30-5:25(E-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 22,
+      "cells": {
+        "A": "ENG 101",
+        "B": "Functional English",
+        "C": "V",
+        "D": 3,
+        "E": "Ms. Nosheen Hussain",
+        "F": "2:30-4:25(FT7)",
+        "H": "1:30-2:25(F4)",
+        "K": "course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 23,
+      "cells": {
+        "B": "Semester 2 A (Spring 2026 Intake) (49th ACM)",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 24,
+      "cells": {
+        "A": "CSC 210 ",
+        "B": "Object Oriented Programming ",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Rizwan Khalid",
+        "I": "3:30-4:25(F3)",
+        "J": "10:30-12:25(B1)",
+        "K": "Course "
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 25,
+      "cells": {
+        "A": "CSL 210  ",
+        "B": "Object Oriented Programming Lab ",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Rizwan Khalid",
+        "F": "2:30-5:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 26,
+      "cells": {
+        "A": "ENG 101",
+        "B": "Functional English",
+        "C": "V",
+        "D": 3,
+        "E": "Ms. Somia Saif",
+        "H": "12:30-2:25(F5)",
+        "I": "2:30-3:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 27,
+      "cells": {
+        "A": "GSC 110",
+        "B": "Applied Calculus & Analytical Geometery",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Iqra Shahid",
+        "G": "11:30-12:25(F3)",
+        "J": "8:30-10:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 28,
+      "cells": {
+        "A": "PAK 103",
+        "B": "Pakistan Studies & Global Perspective",
+        "C": "V",
+        "D": 2,
+        "E": "Mr. Zafar Ali Khan",
+        "G": "2:30-4:25(FT5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 29,
+      "cells": {
+        "A": "CEN-122",
+        "B": "Digital Design",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Munazza Sher",
+        "F": "11:30-1:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 30,
+      "cells": {
+        "A": "CEL-122",
+        "B": "Digital Design Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Munazza Sher",
+        "H": "8:30-11:25(E-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 31,
+      "cells": {
+        "A": "GSC 122",
+        "B": "Probability & Statistics",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Sadia Akhter",
+        "G": "12:30-1:25(FT4)",
+        "I": "11:30-1:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 32,
+      "cells": {
+        "B": "Semester 3 A (Fall 2025 Intake) 49th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 33,
+      "cells": {
+        "A": "CSC 221 ",
+        "B": "Data Structures & Algorithm",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Zoobia Fatima",
+        "H": "11:30-12:25(T6)",
+        "I": "10:30-12:25(F3)",
+        "J": " ",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 34,
+      "cells": {
+        "A": "CSL 221 ",
+        "B": "Data Structures & Algorithm Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Zoobia Fatima",
+        "H": "8:30-11:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 35,
+      "cells": {
+        "A": "GSC-121",
+        "B": "Linear Algebra",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Iqra Shahid",
+        "G": "1:30-2:25(B2)",
+        "I": "2:30-4:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 36,
+      "cells": {
+        "A": "HSS 423",
+        "B": "Entrepreneurship",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Khurram Jaffry",
+        "G": "10:30-12:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 37,
+      "cells": {
+        "A": "HSS 219",
+        "B": "Civic and Community Engagement",
+        "C": "V",
+        "D": 2,
+        "E": "Ms. Mehak Yaseen",
+        "F": "12:30-2:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 38,
+      "cells": {
+        "A": "CEN 223",
+        "B": "Computer Communication & Networks",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Dawood Akram",
+        "F": "9:30-11:25(F3)",
+        "G": "8:30-9:25(FT5)",
+        "K": "Course "
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 39,
+      "cells": {
+        "A": "CEL 223",
+        "B": "Computer Communication & Networks (Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Zahid Bashir",
+        "G": "2:30-5:25(NW-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 40,
+      "cells": {
+        "A": "ENG 134",
+        "B": "Communication Skills",
+        "C": "V",
+        "D": 2,
+        "E": "Ms. Somia Saif ",
+        "I": "12:30-2:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 41,
+      "cells": {
+        "A": " ",
+        "B": "Semester 3 B (Fall 2025 Intake) 49th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 42,
+      "cells": {
+        "A": "CSC 221 ",
+        "B": "Data Structures & Algorithm",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Zoobia Fatima",
+        "F": "9:30-11:25(FT4)",
+        "G": "1:30-2:25(FT7)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 43,
+      "cells": {
+        "A": "CSL 221 ",
+        "B": "Data Structures & Algorithm Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Zoobia Fatima",
+        "G": "2:30-5:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 44,
+      "cells": {
+        "A": "GSC-121",
+        "B": "Linear Algebra",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Iqra Shahid",
+        "H": "10:30-11:25(F4)",
+        "J": "10:30-12:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 45,
+      "cells": {
+        "A": "HSS 423",
+        "B": "Entrepreneurship",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Khurram Jaffry",
+        "F": "12:30-2:25(FT4)",
+        "J": " ",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 46,
+      "cells": {
+        "A": "HSS 219",
+        "B": "Civic and Community Engagement",
+        "C": "V",
+        "D": 2,
+        "E": "Ms. Mehak Yaseen",
+        "F": "2:30-4:25(FT5)",
+        "J": " ",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 47,
+      "cells": {
+        "A": "CEN 223",
+        "B": "Computer Communication & Networks",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Dawood Akram",
+        "F": "8:30-9:25(FT7)",
+        "G": "9:30-11:25(F3)",
+        "J": " ",
+        "K": "Course "
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 48,
+      "cells": {
+        "A": "CEL 223",
+        "B": "Computer Communication & Networks (Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Zahid Bashir",
+        "J": "2:30-5:25(NW-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 49,
+      "cells": {
+        "A": "ENG 134",
+        "B": "Communication Skills",
+        "C": "V",
+        "D": 2,
+        "E": "Ms. Aqsa Javed",
+        "H": "12:30-2:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 50,
+      "cells": {
+        "B": "Semester 4 A (Spring 2025 Intake) 45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 51,
+      "cells": {
+        "A": "BES 103",
+        "B": "Social Sciences Elective (Citical Thinking)",
+        "C": "VFM",
+        "D": 3,
+        "E": "Mr. Abdul Qadir",
+        "H": "9:30-11:25(FT4)",
+        "J": "11:30-12:25(FT4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 52,
+      "cells": {
+        "A": "CSC 220",
+        "B": "Database Management Systems",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. M. Sauood ",
+        "G": "12:30-2:25(T6)",
+        "I": "10:30-11:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 53,
+      "cells": {
+        "A": "CSL 220",
+        "B": "Database Management Systems Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. M. Sauood ",
+        "I": "11:30-2:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 54,
+      "cells": {
+        "A": "CEN 323",
+        "B": "Computer Organization and Assembly Language",
+        "C": "R",
+        "D": 2,
+        "E": "Mr. Zahid",
+        "G": "8:30-10:25(PL1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 55,
+      "cells": {
+        "A": "CEL 323",
+        "B": "Computer Organization and Assembly Language-Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Zahid",
+        "I": "2:30-5:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 56,
+      "cells": {
+        "A": "ENG 123",
+        "B": "Expository Writing",
+        "C": "V",
+        "D": 3,
+        "E": "Ms. Aqsa",
+        "H": "11:30-12:25(FT4)",
+        "J": "2:30-4:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 57,
+      "cells": {
+        "A": "HSS 423",
+        "B": "Entrepreneurship",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Khurram Jaffry",
+        "G": "2:30-4:25(B2)",
+        "K": "Course "
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 58,
+      "cells": {
+        "A": "SEN 220",
+        "B": "Software Engineering ",
+        "C": "VFM",
+        "D": 3,
+        "E": "Ms. Ayesha Sher Ali",
+        "H": "8:30-9:25(T6)",
+        "J": "8:30-10:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 59,
+      "cells": {
+        "B": "Semester 5 A (Fall 2024 Intake) 45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 60,
+      "cells": {
+        "A": "CSC 315",
+        "B": "Theory of Automata",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Tahir Iqbal",
+        "I": "12:30-2:25(FT4)",
+        "J": "11:30-12:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 61,
+      "cells": {
+        "A": "CSC 321",
+        "B": "Design and Analysis of Algorithms",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Sundas",
+        "F": "11:30-1:25(B2)",
+        "G": "8:30-9:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 62,
+      "cells": {
+        "A": "CSC 412",
+        "B": "Artificial Intelligence",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Iram Noreen",
+        "G": "10:30-12:25(T6)",
+        "I": "11:30-12:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 63,
+      "cells": {
+        "A": "CSL 411",
+        "B": "Artificial Intelligence Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Noor Fatima",
+        "F": "8:30-11:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 64,
+      "cells": {
+        "A": "CSC 327",
+        "B": "Computer Architecture",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Asif Masood",
+        "J": "9:30-11:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 65,
+      "cells": {
+        "A": "CSL 327",
+        "B": "Computer Architecture Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Munazza Sher",
+        "I": "8:30-11:25(SL1)",
+        "J": " ",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 66,
+      "cells": {
+        "A": "CSC 320",
+        "B": "Operating System",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Rabia Masood",
+        "I": "2:30-4:25(FT4)",
+        "J": "8:30-9:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 67,
+      "cells": {
+        "A": "CSL 320",
+        "B": "Operating System Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Rabia Masood",
+        "F": "2:30-5:25(SL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 68,
+      "cells": {
+        "B": "Semester 5 B (Fall 2024 Intake) 45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 69,
+      "cells": {
+        "A": "CSC 315",
+        "B": "Theory of Automata",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Sauood",
+        "F": "11:30-12:25(FT4)",
+        "H": "2:30-4:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 70,
+      "cells": {
+        "A": "CSC 321",
+        "B": "Design and Analysis of Algorithms",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Sundas",
+        "F": "3:30-4:25(F4)",
+        "H": "9:30-11:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 71,
+      "cells": {
+        "A": "CSC 412",
+        "B": "Artificial Intelligence",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Iram Noreen",
+        "F": "1:30-3:25(B2)",
+        "I": "2:30-3:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 72,
+      "cells": {
+        "A": "CSL 411",
+        "B": "Artificial Intelligence Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Noor Fatima",
+        "H": "11:30-2:25(PL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 73,
+      "cells": {
+        "A": "CSC 327",
+        "B": "Computer Architecture",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Asif Masood",
+        "F": "8:30-10:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 74,
+      "cells": {
+        "A": "CSL 327",
+        "B": "Computer Architecture Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Munazza Sher",
+        "J": "8:30-11:25(NW-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 75,
+      "cells": {
+        "A": "CSC 320",
+        "B": "Operating System",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Mudassar",
+        "F": "10:30-11:25(F2)",
+        "I": "8:30-10:25(B2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 76,
+      "cells": {
+        "A": "CSL 320",
+        "B": "Operating System Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Mudassar",
+        "I": "11:30-2:25(SL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 77,
+      "cells": {
+        "B": "Semester 6 A (Spring 2024 Intake) 45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 78,
+      "cells": {
+        "A": "CSC 323",
+        "B": "Compiler Contruction ",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Noor Fatima",
+        "J": "8:30-10:25(F2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 79,
+      "cells": {
+        "A": "CSL 323",
+        "B": "Compiler Contruction Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Noor Fatima",
+        "G": "2:30-5:25(SL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 80,
+      "cells": {
+        "A": "SEN 321",
+        "B": "Human Computer Interaction",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Sundas Asghar",
+        "G": "11:30-1:25(NW-L)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 81,
+      "cells": {
+        "A": "SEN 320",
+        "B": "Human Computer Interaction Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Mudassar",
+        "G": "8:30-11:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 82,
+      "cells": {
+        "A": "CSC 487",
+        "B": "Elective 1 (IDS)",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Khawaja Qasim",
+        "F": "8:30-10:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 83,
+      "cells": {
+        "A": "CSL 487",
+        "B": "Elective 1 (IDS Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Tooba",
+        "F": "11:30-2:25(PL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 84,
+      "cells": {
+        "A": "AIC 301",
+        "B": "Elective 2 (ML)",
+        "C": "VFM",
+        "D": 2,
+        "E": "Mr. Usman Anwar",
+        "J": "10:30-12:25(F2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 85,
+      "cells": {
+        "A": "AIL 301",
+        "B": "Elective 2 (ML-Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Tooba",
+        "J": "2:30-5:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 86,
+      "cells": {
+        "A": "CSC 490",
+        "B": "Elective 3 (ICC)",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Nadeem Sarwar",
+        "F": "10:30-11:25(F4)",
+        "H": "8:30-10:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 87,
+      "cells": {
+        "B": "Semester 7 A (Fall 2023 Intake) 45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 88,
+      "cells": {
+        "A": "FYP 400",
+        "B": "FYP",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Junaid",
+        "K": "Project"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 89,
+      "cells": {
+        "A": "CSC 470",
+        "B": "Advanced Databases",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Nadia Shakir",
+        "F": "11:30-1:25(FT7)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 90,
+      "cells": {
+        "A": "CSL 470",
+        "B": "Advanced Databases Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Nadia Shakir",
+        "H": "11:30-2:25(SL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 91,
+      "cells": {
+        "A": "MGT 242",
+        "B": "Elective Supporting Course (OTB)",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Rabia Abrar",
+        "F": "10:30-11:25(T6)",
+        "G": "12:30-2:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 92,
+      "cells": {
+        "A": "CSC 488",
+        "B": "Elective 4 (Big Data Analystics)",
+        "C": "VFM",
+        "D": 2,
+        "E": "Mr. Umair Shafique",
+        "F": "8:30-10:25(F2)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 93,
+      "cells": {
+        "A": "CSL 488",
+        "B": "Elective 4 (Big Data Analystics-Lab)",
+        "C": "VFM",
+        "D": 1,
+        "E": "Ms. Ayesha Sher Ali",
+        "F": "2:30-5:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 94,
+      "cells": {
+        "A": "AIC 401",
+        "B": "Elective 5 (DL)",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. M Saqib Sohail",
+        "G": "8:30-10:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 95,
+      "cells": {
+        "A": "AIL 401",
+        "B": "Elective 5 (DL Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Mehreen",
+        "G": "2:30-5:25(PL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 96,
+      "cells": {
+        "B": "Semester 7 B (Fall 2023 Intake)  45th ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 97,
+      "cells": {
+        "A": "FYP 400",
+        "B": "FYP",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Junaid",
+        "K": "Project"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 98,
+      "cells": {
+        "A": "CSC 470",
+        "B": "Advanced Databases",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Nadia Shakir",
+        "I": "2:30-4:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 99,
+      "cells": {
+        "A": "CSL 470",
+        "B": "Advanced Databases Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Nadia Shakir",
+        "I": "8:30-11:25(PL1)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 100,
+      "cells": {
+        "A": "MGT 242",
+        "B": "Elective Supporting Course (OTB)",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Rabia Abrar",
+        "H": "12:30-2:25(F2)",
+        "I": "1:30-2:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 101,
+      "cells": {
+        "A": "CSC 341",
+        "B": "Elective 4 (MAD)",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Rabia Masood",
+        "I": "11:30-1:25(FT5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 102,
+      "cells": {
+        "A": "CSL 341",
+        "B": "Elective 4 (MAD-Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Rabia Masood",
+        "H": "2:30-5:25(PL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 103,
+      "cells": {
+        "A": "AIC 301",
+        "B": "Elective 5 (ML)",
+        "C": "R",
+        "D": 2,
+        "E": "Dr. Khawaja Qasim",
+        "G": "10:30-12:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 104,
+      "cells": {
+        "A": "AIL 301",
+        "B": "Elective 5 (ML) Lab",
+        "C": "R",
+        "D": 1,
+        "E": "Mr. Husnain Iqbal",
+        "H": "8:30-11:25(PL2)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 105,
+      "cells": {
+        "B": "Semester 8 A (Spring 2023 Intake) 31st ACM",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 106,
+      "cells": {
+        "A": "ESC 499",
+        "B": "Project – II",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Junaid",
+        "K": "Project"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 107,
+      "cells": {
+        "A": "CSC 407",
+        "B": "Information Security",
+        "C": "R",
+        "D": 3,
+        "E": "Dr. Nadeem Sarwar",
+        "F": "11:30-12:25(F5)",
+        "H": "10:30-12:25(F3)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 108,
+      "cells": {
+        "A": "MKT 110",
+        "B": "University Elective – IV Principles of Mkt",
+        "C": "R",
+        "D": 3,
+        "E": "Ms. Ramshah",
+        "G": "3:30-4:25(F4)",
+        "H": "8:30-10:25(F5)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 109,
+      "cells": {
+        "A": "SEN 320",
+        "B": "Elective 6 (HCI)",
+        "C": "R",
+        "D": 2,
+        "E": "Ms. Tooba",
+        "G": "11:30-1:25(FT7)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 110,
+      "cells": {
+        "A": "SEL 320",
+        "B": "Elective 6 (HCI Lab)",
+        "C": "R",
+        "D": 1,
+        "E": "Ms. Tooba",
+        "H": "2:30-5:25(NW-L)",
+        "K": "Lab"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 111,
+      "cells": {
+        "A": "CSC 452",
+        "B": "Elective 7 (Data mining)",
+        "C": "R",
+        "D": 3,
+        "E": "Mr. Mudassar",
+        "F": "8:30-9:25(F3)",
+        "G": "1:30-3:25(F4)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 112,
+      "cells": {
+        "A": "CSC 464",
+        "B": "Elective 7 (Computer Vision)",
+        "C": "VFM",
+        "D": 3,
+        "E": "Mr. Umair Shafique",
+        "F": "10:30-11:25(B2)",
+        "G": "8:30-10:25(B1)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 113,
+      "cells": {
+        "B": "Semester-0A (Allied Courses)",
+        "C": "Status",
+        "D": "Cr. Hrs",
+        "E": "Resource Person",
+        "F": "Mon",
+        "G": "Tue",
+        "H": "Wed",
+        "I": "Thu",
+        "J": "Fri",
+        "K": "Type"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 114,
+      "cells": {
+        "A": "GSC 103",
+        "B": "Fundamentals of Mathematics - I",
+        "C": "V",
+        "D": 3,
+        "E": "Dawood",
+        "F": "4:30-7:25(T6)",
+        "K": "Course"
+      }
+    },
+    {
+      "source_classification": "REAL",
+      "row": 115,
+      "cells": {
+        "A": "GSC 104",
+        "B": "Fundamentals of Mathematics - II",
+        "C": "V",
+        "D": 3,
+        "E": "Zoobia",
+        "H": "4:30-7:25(T6)",
+        "K": "Course"
+      }
+    }
+  ],
+  "course_codes": [
+    {
+      "source_classification": "REAL",
+      "code": "CSC 114",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 114",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 113",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 113",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "ISL 101",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 221",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 114",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSL 113",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "ENG 101",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 210",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 210",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 110",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "PAK 103",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEN-122",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEL-122",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 122",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 221",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 221",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC-121",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "HSS 423",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "HSS 219",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEN 223",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEL 223",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "ENG 134",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "BES 103",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 220",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 220",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEN 323",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CEL 323",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "ENG 123",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SEN 220",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 315",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 321",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 412",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 411",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 327",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 327",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 320",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 320",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 323",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 323",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SEN 321",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SEN 320",
+      "component_types": [
+        "LECTURE",
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 487",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 487",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "AIC 301",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "AIL 301",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 490",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "FYP 400",
+      "component_types": [
+        "PROJECT"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 470",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 470",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "MGT 242",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 488",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 488",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "AIC 401",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "AIL 401",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 341",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSL 341",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "ESC 499",
+      "component_types": [
+        "PROJECT"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 407",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "MKT 110",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SEL 320",
+      "component_types": [
+        "LAB"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 452",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "CSC 464",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 103",
+      "component_types": [
+        "LECTURE"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "code": "GSC 104",
+      "component_types": [
+        "LECTURE"
+      ]
+    }
+  ],
+  "course_variants": [
+    {
+      "source_classification": "REAL",
+      "id": "C001",
+      "code": "CSC 114",
+      "title": "Introduction to Information & Communication Technology",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C002",
+      "code": "CSL 114",
+      "title": "Introduction to Information & Communication Technology Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C003",
+      "code": "CSC 113",
+      "title": "Computer Programming",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C004",
+      "code": "CSL 113",
+      "title": "Computer Programming Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C005",
+      "code": "ISL 101",
+      "title": "Islamic Studies/Ethics",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C006",
+      "code": "GSC 221",
+      "title": "Discrete Mathematics",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C007",
+      "code": "GSC 114",
+      "title": "Applied Physics",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C008",
+      "code": "GSL 113",
+      "title": "Applied physics Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C009",
+      "code": "ENG 101",
+      "title": "Functional English",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C010",
+      "code": "CSC 210",
+      "title": "Object Oriented Programming",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C011",
+      "code": "CSL 210",
+      "title": "Object Oriented Programming Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C012",
+      "code": "GSC 110",
+      "title": "Applied Calculus & Analytical Geometery",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C013",
+      "code": "PAK 103",
+      "title": "Pakistan Studies & Global Perspective",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C014",
+      "code": "CEN-122",
+      "title": "Digital Design",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C015",
+      "code": "CEL-122",
+      "title": "Digital Design Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C016",
+      "code": "GSC 122",
+      "title": "Probability & Statistics",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C017",
+      "code": "CSC 221",
+      "title": "Data Structures & Algorithm",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C018",
+      "code": "CSL 221",
+      "title": "Data Structures & Algorithm Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C019",
+      "code": "GSC-121",
+      "title": "Linear Algebra",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C020",
+      "code": "HSS 423",
+      "title": "Entrepreneurship",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C021",
+      "code": "HSS 219",
+      "title": "Civic and Community Engagement",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C022",
+      "code": "CEN 223",
+      "title": "Computer Communication & Networks",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C023",
+      "code": "CEL 223",
+      "title": "Computer Communication & Networks (Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C024",
+      "code": "ENG 134",
+      "title": "Communication Skills",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C025",
+      "code": "BES 103",
+      "title": "Social Sciences Elective (Citical Thinking)",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C026",
+      "code": "CSC 220",
+      "title": "Database Management Systems",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C027",
+      "code": "CSL 220",
+      "title": "Database Management Systems Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C028",
+      "code": "CEN 323",
+      "title": "Computer Organization and Assembly Language",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C029",
+      "code": "CEL 323",
+      "title": "Computer Organization and Assembly Language-Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C030",
+      "code": "ENG 123",
+      "title": "Expository Writing",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C031",
+      "code": "SEN 220",
+      "title": "Software Engineering",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C032",
+      "code": "CSC 315",
+      "title": "Theory of Automata",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C033",
+      "code": "CSC 321",
+      "title": "Design and Analysis of Algorithms",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C034",
+      "code": "CSC 412",
+      "title": "Artificial Intelligence",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C035",
+      "code": "CSL 411",
+      "title": "Artificial Intelligence Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C036",
+      "code": "CSC 327",
+      "title": "Computer Architecture",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C037",
+      "code": "CSL 327",
+      "title": "Computer Architecture Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C038",
+      "code": "CSC 320",
+      "title": "Operating System",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C039",
+      "code": "CSL 320",
+      "title": "Operating System Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C040",
+      "code": "CSC 323",
+      "title": "Compiler Contruction",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C041",
+      "code": "CSL 323",
+      "title": "Compiler Contruction Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C042",
+      "code": "SEN 321",
+      "title": "Human Computer Interaction",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C043",
+      "code": "SEN 320",
+      "title": "Human Computer Interaction Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C044",
+      "code": "CSC 487",
+      "title": "Elective 1 (IDS)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C045",
+      "code": "CSL 487",
+      "title": "Elective 1 (IDS Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C046",
+      "code": "AIC 301",
+      "title": "Elective 2 (ML)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C047",
+      "code": "AIL 301",
+      "title": "Elective 2 (ML-Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C048",
+      "code": "CSC 490",
+      "title": "Elective 3 (ICC)",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C049",
+      "code": "FYP 400",
+      "title": "FYP",
+      "credit_hours": 3,
+      "type": "PROJECT"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C050",
+      "code": "CSC 470",
+      "title": "Advanced Databases",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C051",
+      "code": "CSL 470",
+      "title": "Advanced Databases Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C052",
+      "code": "MGT 242",
+      "title": "Elective Supporting Course (OTB)",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C053",
+      "code": "CSC 488",
+      "title": "Elective 4 (Big Data Analystics)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C054",
+      "code": "CSL 488",
+      "title": "Elective 4 (Big Data Analystics-Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C055",
+      "code": "AIC 401",
+      "title": "Elective 5 (DL)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C056",
+      "code": "AIL 401",
+      "title": "Elective 5 (DL Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C057",
+      "code": "CSC 341",
+      "title": "Elective 4 (MAD)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C058",
+      "code": "CSL 341",
+      "title": "Elective 4 (MAD-Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C059",
+      "code": "AIC 301",
+      "title": "Elective 5 (ML)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C060",
+      "code": "AIL 301",
+      "title": "Elective 5 (ML) Lab",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C061",
+      "code": "ESC 499",
+      "title": "Project – II",
+      "credit_hours": 3,
+      "type": "PROJECT"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C062",
+      "code": "CSC 407",
+      "title": "Information Security",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C063",
+      "code": "MKT 110",
+      "title": "University Elective – IV Principles of Mkt",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C064",
+      "code": "SEN 320",
+      "title": "Elective 6 (HCI)",
+      "credit_hours": 2,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C065",
+      "code": "SEL 320",
+      "title": "Elective 6 (HCI Lab)",
+      "credit_hours": 1,
+      "type": "LAB"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C066",
+      "code": "CSC 452",
+      "title": "Elective 7 (Data mining)",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C067",
+      "code": "CSC 464",
+      "title": "Elective 7 (Computer Vision)",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C068",
+      "code": "GSC 103",
+      "title": "Fundamentals of Mathematics - I",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "C069",
+      "code": "GSC 104",
+      "title": "Fundamentals of Mathematics - II",
+      "credit_hours": 3,
+      "type": "LECTURE"
+    }
+  ],
+  "sections": [
+    {
+      "source_classification": "REAL",
+      "id": "SEC-003",
+      "label": "Semester 1 A (Fall 2026 Intake) (50th ACM)",
+      "source_cell": "B3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-013",
+      "label": "Semester 1 B (Fall 2026 Intake)",
+      "source_cell": "B13"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-023",
+      "label": "Semester 2 A (Spring 2026 Intake) (49th ACM)",
+      "source_cell": "B23"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-032",
+      "label": "Semester 3 A (Fall 2025 Intake) 49th ACM",
+      "source_cell": "B32"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-041",
+      "label": "Semester 3 B (Fall 2025 Intake) 49th ACM",
+      "source_cell": "B41"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-050",
+      "label": "Semester 4 A (Spring 2025 Intake) 45th ACM",
+      "source_cell": "B50"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-059",
+      "label": "Semester 5 A (Fall 2024 Intake) 45th ACM",
+      "source_cell": "B59"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-068",
+      "label": "Semester 5 B (Fall 2024 Intake) 45th ACM",
+      "source_cell": "B68"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-077",
+      "label": "Semester 6 A (Spring 2024 Intake) 45th ACM",
+      "source_cell": "B77"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-087",
+      "label": "Semester 7 A (Fall 2023 Intake) 45th ACM",
+      "source_cell": "B87"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-096",
+      "label": "Semester 7 B (Fall 2023 Intake)  45th ACM",
+      "source_cell": "B96"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "SEC-105",
+      "label": "Semester 8 A (Spring 2023 Intake) 31st ACM",
+      "source_cell": "B105"
+    }
+  ],
+  "allied_groups": [
+    {
+      "source_classification": "REAL",
+      "id": "ALLIED-113",
+      "label": "Semester-0A (Allied Courses)",
+      "source_cell": "B113"
+    }
+  ],
+  "teacher_labels": [
+    {
+      "source_classification": "REAL",
+      "id": "T001",
+      "label": "Mr. Husnain Iqbal",
+      "source_cells": [
+        "E4",
+        "E5",
+        "E16",
+        "E104"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T002",
+      "label": "Ms. Mehreen Tariq",
+      "source_cells": [
+        "E6",
+        "E7",
+        "E17"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T003",
+      "label": "ODL/ Mr. Humaid Atif",
+      "source_cells": [
+        "E8",
+        "E18"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T004",
+      "label": "Dr. Sadia Akhter",
+      "source_cells": [
+        "E9",
+        "E19",
+        "E31"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T005",
+      "label": "Dr. Fatima Siddiqui",
+      "source_cells": [
+        "E10",
+        "E11",
+        "E21"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T006",
+      "label": "Ms. Nosheen Hussain",
+      "source_cells": [
+        "E12",
+        "E22"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T007",
+      "label": "Mr. Rizwan Kahlid",
+      "source_cells": [
+        "E14",
+        "E15"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T008",
+      "label": "Mr. Umar Hameed",
+      "source_cells": [
+        "E20"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T009",
+      "label": "Mr. Rizwan Khalid",
+      "source_cells": [
+        "E24",
+        "E25"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T010",
+      "label": "Ms. Somia Saif",
+      "source_cells": [
+        "E26",
+        "E40"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T011",
+      "label": "Dr. Iqra Shahid",
+      "source_cells": [
+        "E27",
+        "E35",
+        "E44"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T012",
+      "label": "Mr. Zafar Ali Khan",
+      "source_cells": [
+        "E28"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T013",
+      "label": "Ms. Munazza Sher",
+      "source_cells": [
+        "E29",
+        "E30",
+        "E65",
+        "E74"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T014",
+      "label": "Ms. Zoobia Fatima",
+      "source_cells": [
+        "E33",
+        "E34",
+        "E42",
+        "E43"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T015",
+      "label": "Dr. Khurram Jaffry",
+      "source_cells": [
+        "E36",
+        "E45",
+        "E57"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T016",
+      "label": "Ms. Mehak Yaseen",
+      "source_cells": [
+        "E37",
+        "E46"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T017",
+      "label": "Mr. Dawood Akram",
+      "source_cells": [
+        "E38",
+        "E47"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T018",
+      "label": "Mr. Zahid Bashir",
+      "source_cells": [
+        "E39",
+        "E48"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T019",
+      "label": "Ms. Aqsa Javed",
+      "source_cells": [
+        "E49"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T020",
+      "label": "Mr. Abdul Qadir",
+      "source_cells": [
+        "E51"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T021",
+      "label": "Mr. M. Sauood",
+      "source_cells": [
+        "E52",
+        "E53"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T022",
+      "label": "Mr. Zahid",
+      "source_cells": [
+        "E54",
+        "E55"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T023",
+      "label": "Ms. Aqsa",
+      "source_cells": [
+        "E56"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T024",
+      "label": "Ms. Ayesha Sher Ali",
+      "source_cells": [
+        "E58",
+        "E93"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T025",
+      "label": "Mr. Tahir Iqbal",
+      "source_cells": [
+        "E60"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T026",
+      "label": "Ms. Sundas",
+      "source_cells": [
+        "E61",
+        "E70"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T027",
+      "label": "Dr. Iram Noreen",
+      "source_cells": [
+        "E62",
+        "E71"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T028",
+      "label": "Ms. Noor Fatima",
+      "source_cells": [
+        "E63",
+        "E72",
+        "E78",
+        "E79"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T029",
+      "label": "Dr. Asif Masood",
+      "source_cells": [
+        "E64",
+        "E73"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T030",
+      "label": "Ms. Rabia Masood",
+      "source_cells": [
+        "E66",
+        "E67",
+        "E101",
+        "E102"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T031",
+      "label": "Mr. Sauood",
+      "source_cells": [
+        "E69"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T032",
+      "label": "Mr. Mudassar",
+      "source_cells": [
+        "E75",
+        "E76",
+        "E81",
+        "E111"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T033",
+      "label": "Ms. Sundas Asghar",
+      "source_cells": [
+        "E80"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T034",
+      "label": "Dr. Khawaja Qasim",
+      "source_cells": [
+        "E82",
+        "E103"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T035",
+      "label": "Ms. Tooba",
+      "source_cells": [
+        "E83",
+        "E85",
+        "E109",
+        "E110"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T036",
+      "label": "Mr. Usman Anwar",
+      "source_cells": [
+        "E84"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T037",
+      "label": "Dr. Nadeem Sarwar",
+      "source_cells": [
+        "E86",
+        "E107"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T038",
+      "label": "Dr. Junaid",
+      "source_cells": [
+        "E88",
+        "E97",
+        "E106"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T039",
+      "label": "Ms. Nadia Shakir",
+      "source_cells": [
+        "E89",
+        "E90",
+        "E98",
+        "E99"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T040",
+      "label": "Dr. Rabia Abrar",
+      "source_cells": [
+        "E91",
+        "E100"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T041",
+      "label": "Mr. Umair Shafique",
+      "source_cells": [
+        "E92",
+        "E112"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T042",
+      "label": "Dr. M Saqib Sohail",
+      "source_cells": [
+        "E94"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T043",
+      "label": "Ms. Mehreen",
+      "source_cells": [
+        "E95"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T044",
+      "label": "Ms. Ramshah",
+      "source_cells": [
+        "E108"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T045",
+      "label": "Dawood",
+      "source_cells": [
+        "E114"
+      ]
+    },
+    {
+      "source_classification": "REAL",
+      "id": "T046",
+      "label": "Zoobia",
+      "source_cells": [
+        "E115"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "source_classification": "REAL",
+      "code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "E-L"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "SL2"
+    },
+    {
+      "source_classification": "REAL",
+      "code": "T6"
+    }
+  ],
+  "offerings": [
+    {
+      "source_classification": "REAL",
+      "id": "O-004",
+      "course_variant_id": "C001",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T001",
+      "status_raw": "R",
+      "source_row": 4
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-005",
+      "course_variant_id": "C002",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T001",
+      "status_raw": "R",
+      "source_row": 5
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-006",
+      "course_variant_id": "C003",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T002",
+      "status_raw": "R",
+      "source_row": 6
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-007",
+      "course_variant_id": "C004",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T002",
+      "status_raw": "R",
+      "source_row": 7
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-008",
+      "course_variant_id": "C005",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T003",
+      "status_raw": "R",
+      "source_row": 8
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-009",
+      "course_variant_id": "C006",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T004",
+      "status_raw": "R",
+      "source_row": 9
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-010",
+      "course_variant_id": "C007",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T005",
+      "status_raw": "R",
+      "source_row": 10
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-011",
+      "course_variant_id": "C008",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T005",
+      "status_raw": "R",
+      "source_row": 11
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-012",
+      "course_variant_id": "C009",
+      "attendance_group_id": "SEC-003",
+      "teacher_label_id": "T006",
+      "status_raw": "V",
+      "source_row": 12
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-014",
+      "course_variant_id": "C001",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T007",
+      "status_raw": "R",
+      "source_row": 14
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-015",
+      "course_variant_id": "C002",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T007",
+      "status_raw": "R",
+      "source_row": 15
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-016",
+      "course_variant_id": "C003",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T001",
+      "status_raw": "R",
+      "source_row": 16
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-017",
+      "course_variant_id": "C004",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T002",
+      "status_raw": "R",
+      "source_row": 17
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-018",
+      "course_variant_id": "C005",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T003",
+      "status_raw": "R",
+      "source_row": 18
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-019",
+      "course_variant_id": "C006",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T004",
+      "status_raw": "R",
+      "source_row": 19
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-020",
+      "course_variant_id": "C007",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T008",
+      "status_raw": "V",
+      "source_row": 20
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-021",
+      "course_variant_id": "C008",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T005",
+      "status_raw": "R",
+      "source_row": 21
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-022",
+      "course_variant_id": "C009",
+      "attendance_group_id": "SEC-013",
+      "teacher_label_id": "T006",
+      "status_raw": "V",
+      "source_row": 22
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-024",
+      "course_variant_id": "C010",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T009",
+      "status_raw": "R",
+      "source_row": 24
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-025",
+      "course_variant_id": "C011",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T009",
+      "status_raw": "R",
+      "source_row": 25
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-026",
+      "course_variant_id": "C009",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T010",
+      "status_raw": "V",
+      "source_row": 26
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-027",
+      "course_variant_id": "C012",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T011",
+      "status_raw": "R",
+      "source_row": 27
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-028",
+      "course_variant_id": "C013",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T012",
+      "status_raw": "V",
+      "source_row": 28
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-029",
+      "course_variant_id": "C014",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T013",
+      "status_raw": "R",
+      "source_row": 29
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-030",
+      "course_variant_id": "C015",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T013",
+      "status_raw": "R",
+      "source_row": 30
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-031",
+      "course_variant_id": "C016",
+      "attendance_group_id": "SEC-023",
+      "teacher_label_id": "T004",
+      "status_raw": "R",
+      "source_row": 31
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-033",
+      "course_variant_id": "C017",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T014",
+      "status_raw": "R",
+      "source_row": 33
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-034",
+      "course_variant_id": "C018",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T014",
+      "status_raw": "R",
+      "source_row": 34
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-035",
+      "course_variant_id": "C019",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T011",
+      "status_raw": "R",
+      "source_row": 35
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-036",
+      "course_variant_id": "C020",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T015",
+      "status_raw": "R",
+      "source_row": 36
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-037",
+      "course_variant_id": "C021",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T016",
+      "status_raw": "V",
+      "source_row": 37
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-038",
+      "course_variant_id": "C022",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T017",
+      "status_raw": "R",
+      "source_row": 38
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-039",
+      "course_variant_id": "C023",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T018",
+      "status_raw": "R",
+      "source_row": 39
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-040",
+      "course_variant_id": "C024",
+      "attendance_group_id": "SEC-032",
+      "teacher_label_id": "T010",
+      "status_raw": "V",
+      "source_row": 40
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-042",
+      "course_variant_id": "C017",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T014",
+      "status_raw": "R",
+      "source_row": 42
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-043",
+      "course_variant_id": "C018",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T014",
+      "status_raw": "R",
+      "source_row": 43
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-044",
+      "course_variant_id": "C019",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T011",
+      "status_raw": "R",
+      "source_row": 44
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-045",
+      "course_variant_id": "C020",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T015",
+      "status_raw": "R",
+      "source_row": 45
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-046",
+      "course_variant_id": "C021",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T016",
+      "status_raw": "V",
+      "source_row": 46
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-047",
+      "course_variant_id": "C022",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T017",
+      "status_raw": "R",
+      "source_row": 47
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-048",
+      "course_variant_id": "C023",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T018",
+      "status_raw": "R",
+      "source_row": 48
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-049",
+      "course_variant_id": "C024",
+      "attendance_group_id": "SEC-041",
+      "teacher_label_id": "T019",
+      "status_raw": "V",
+      "source_row": 49
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-051",
+      "course_variant_id": "C025",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T020",
+      "status_raw": "VFM",
+      "source_row": 51
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-052",
+      "course_variant_id": "C026",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T021",
+      "status_raw": "R",
+      "source_row": 52
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-053",
+      "course_variant_id": "C027",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T021",
+      "status_raw": "R",
+      "source_row": 53
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-054",
+      "course_variant_id": "C028",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T022",
+      "status_raw": "R",
+      "source_row": 54
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-055",
+      "course_variant_id": "C029",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T022",
+      "status_raw": "R",
+      "source_row": 55
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-056",
+      "course_variant_id": "C030",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T023",
+      "status_raw": "V",
+      "source_row": 56
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-057",
+      "course_variant_id": "C020",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T015",
+      "status_raw": "R",
+      "source_row": 57
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-058",
+      "course_variant_id": "C031",
+      "attendance_group_id": "SEC-050",
+      "teacher_label_id": "T024",
+      "status_raw": "VFM",
+      "source_row": 58
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-060",
+      "course_variant_id": "C032",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T025",
+      "status_raw": "R",
+      "source_row": 60
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-061",
+      "course_variant_id": "C033",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T026",
+      "status_raw": "R",
+      "source_row": 61
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-062",
+      "course_variant_id": "C034",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T027",
+      "status_raw": "R",
+      "source_row": 62
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-063",
+      "course_variant_id": "C035",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T028",
+      "status_raw": "R",
+      "source_row": 63
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-064",
+      "course_variant_id": "C036",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T029",
+      "status_raw": "R",
+      "source_row": 64
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-065",
+      "course_variant_id": "C037",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T013",
+      "status_raw": "R",
+      "source_row": 65
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-066",
+      "course_variant_id": "C038",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T030",
+      "status_raw": "R",
+      "source_row": 66
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-067",
+      "course_variant_id": "C039",
+      "attendance_group_id": "SEC-059",
+      "teacher_label_id": "T030",
+      "status_raw": "R",
+      "source_row": 67
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-069",
+      "course_variant_id": "C032",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T031",
+      "status_raw": "R",
+      "source_row": 69
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-070",
+      "course_variant_id": "C033",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T026",
+      "status_raw": "R",
+      "source_row": 70
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-071",
+      "course_variant_id": "C034",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T027",
+      "status_raw": "R",
+      "source_row": 71
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-072",
+      "course_variant_id": "C035",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T028",
+      "status_raw": "R",
+      "source_row": 72
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-073",
+      "course_variant_id": "C036",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T029",
+      "status_raw": "R",
+      "source_row": 73
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-074",
+      "course_variant_id": "C037",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T013",
+      "status_raw": "R",
+      "source_row": 74
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-075",
+      "course_variant_id": "C038",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T032",
+      "status_raw": "R",
+      "source_row": 75
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-076",
+      "course_variant_id": "C039",
+      "attendance_group_id": "SEC-068",
+      "teacher_label_id": "T032",
+      "status_raw": "R",
+      "source_row": 76
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-078",
+      "course_variant_id": "C040",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T028",
+      "status_raw": "R",
+      "source_row": 78
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-079",
+      "course_variant_id": "C041",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T028",
+      "status_raw": "R",
+      "source_row": 79
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-080",
+      "course_variant_id": "C042",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T033",
+      "status_raw": "R",
+      "source_row": 80
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-081",
+      "course_variant_id": "C043",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T032",
+      "status_raw": "R",
+      "source_row": 81
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-082",
+      "course_variant_id": "C044",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T034",
+      "status_raw": "R",
+      "source_row": 82
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-083",
+      "course_variant_id": "C045",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T035",
+      "status_raw": "R",
+      "source_row": 83
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-084",
+      "course_variant_id": "C046",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T036",
+      "status_raw": "VFM",
+      "source_row": 84
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-085",
+      "course_variant_id": "C047",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T035",
+      "status_raw": "R",
+      "source_row": 85
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-086",
+      "course_variant_id": "C048",
+      "attendance_group_id": "SEC-077",
+      "teacher_label_id": "T037",
+      "status_raw": "R",
+      "source_row": 86
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-088",
+      "course_variant_id": "C049",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T038",
+      "status_raw": "R",
+      "source_row": 88
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-089",
+      "course_variant_id": "C050",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T039",
+      "status_raw": "R",
+      "source_row": 89
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-090",
+      "course_variant_id": "C051",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T039",
+      "status_raw": "R",
+      "source_row": 90
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-091",
+      "course_variant_id": "C052",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T040",
+      "status_raw": "R",
+      "source_row": 91
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-092",
+      "course_variant_id": "C053",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T041",
+      "status_raw": "VFM",
+      "source_row": 92
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-093",
+      "course_variant_id": "C054",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T024",
+      "status_raw": "VFM",
+      "source_row": 93
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-094",
+      "course_variant_id": "C055",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T042",
+      "status_raw": "R",
+      "source_row": 94
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-095",
+      "course_variant_id": "C056",
+      "attendance_group_id": "SEC-087",
+      "teacher_label_id": "T043",
+      "status_raw": "R",
+      "source_row": 95
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-097",
+      "course_variant_id": "C049",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T038",
+      "status_raw": "R",
+      "source_row": 97
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-098",
+      "course_variant_id": "C050",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T039",
+      "status_raw": "R",
+      "source_row": 98
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-099",
+      "course_variant_id": "C051",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T039",
+      "status_raw": "R",
+      "source_row": 99
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-100",
+      "course_variant_id": "C052",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T040",
+      "status_raw": "R",
+      "source_row": 100
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-101",
+      "course_variant_id": "C057",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T030",
+      "status_raw": "R",
+      "source_row": 101
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-102",
+      "course_variant_id": "C058",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T030",
+      "status_raw": "R",
+      "source_row": 102
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-103",
+      "course_variant_id": "C059",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T034",
+      "status_raw": "R",
+      "source_row": 103
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-104",
+      "course_variant_id": "C060",
+      "attendance_group_id": "SEC-096",
+      "teacher_label_id": "T001",
+      "status_raw": "R",
+      "source_row": 104
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-106",
+      "course_variant_id": "C061",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T038",
+      "status_raw": "R",
+      "source_row": 106
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-107",
+      "course_variant_id": "C062",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T037",
+      "status_raw": "R",
+      "source_row": 107
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-108",
+      "course_variant_id": "C063",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T044",
+      "status_raw": "R",
+      "source_row": 108
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-109",
+      "course_variant_id": "C064",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T035",
+      "status_raw": "R",
+      "source_row": 109
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-110",
+      "course_variant_id": "C065",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T035",
+      "status_raw": "R",
+      "source_row": 110
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-111",
+      "course_variant_id": "C066",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T032",
+      "status_raw": "R",
+      "source_row": 111
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-112",
+      "course_variant_id": "C067",
+      "attendance_group_id": "SEC-105",
+      "teacher_label_id": "T041",
+      "status_raw": "VFM",
+      "source_row": 112
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-114",
+      "course_variant_id": "C068",
+      "attendance_group_id": "ALLIED-113",
+      "teacher_label_id": "T045",
+      "status_raw": "V",
+      "source_row": 114
+    },
+    {
+      "source_classification": "REAL",
+      "id": "O-115",
+      "course_variant_id": "C069",
+      "attendance_group_id": "ALLIED-113",
+      "teacher_label_id": "T046",
+      "status_raw": "V",
+      "source_row": 115
+    }
+  ],
+  "observed_sessions": [
+    {
+      "source_classification": "REAL",
+      "id": "M-F4",
+      "offering_id": "O-004",
+      "source_cell": "F4",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G5",
+      "offering_id": "O-005",
+      "source_cell": "G5",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F6",
+      "offering_id": "O-006",
+      "source_cell": "F6",
+      "weekday": "Mon",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H6",
+      "offering_id": "O-006",
+      "source_cell": "H6",
+      "weekday": "Wed",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H7",
+      "offering_id": "O-007",
+      "source_cell": "H7",
+      "weekday": "Wed",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F8",
+      "offering_id": "O-008",
+      "source_cell": "F8",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G9",
+      "offering_id": "O-009",
+      "source_cell": "G9",
+      "weekday": "Tue",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I9",
+      "offering_id": "O-009",
+      "source_cell": "I9",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F10",
+      "offering_id": "O-010",
+      "source_cell": "F10",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I11",
+      "offering_id": "O-011",
+      "source_cell": "I11",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "E-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F12",
+      "offering_id": "O-012",
+      "source_cell": "F12",
+      "weekday": "Mon",
+      "start_raw": "1:30",
+      "end_raw": "2:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H12",
+      "offering_id": "O-012",
+      "source_cell": "H12",
+      "weekday": "Wed",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I14",
+      "offering_id": "O-014",
+      "source_cell": "I14",
+      "weekday": "Thu",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H15",
+      "offering_id": "O-015",
+      "source_cell": "H15",
+      "weekday": "Wed",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F16",
+      "offering_id": "O-016",
+      "source_cell": "F16",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I16",
+      "offering_id": "O-016",
+      "source_cell": "I16",
+      "weekday": "Thu",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G17",
+      "offering_id": "O-017",
+      "source_cell": "G17",
+      "weekday": "Tue",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H18",
+      "offering_id": "O-018",
+      "source_cell": "H18",
+      "weekday": "Wed",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G19",
+      "offering_id": "O-019",
+      "source_cell": "G19",
+      "weekday": "Tue",
+      "start_raw": "9:30",
+      "end_raw": "10:25",
+      "room_code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I19",
+      "offering_id": "O-019",
+      "source_cell": "I19",
+      "weekday": "Thu",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F20",
+      "offering_id": "O-020",
+      "source_cell": "F20",
+      "weekday": "Mon",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I21",
+      "offering_id": "O-021",
+      "source_cell": "I21",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "E-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F22",
+      "offering_id": "O-022",
+      "source_cell": "F22",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H22",
+      "offering_id": "O-022",
+      "source_cell": "H22",
+      "weekday": "Wed",
+      "start_raw": "1:30",
+      "end_raw": "2:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I24",
+      "offering_id": "O-024",
+      "source_cell": "I24",
+      "weekday": "Thu",
+      "start_raw": "3:30",
+      "end_raw": "4:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J24",
+      "offering_id": "O-024",
+      "source_cell": "J24",
+      "weekday": "Fri",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F25",
+      "offering_id": "O-025",
+      "source_cell": "F25",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H26",
+      "offering_id": "O-026",
+      "source_cell": "H26",
+      "weekday": "Wed",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I26",
+      "offering_id": "O-026",
+      "source_cell": "I26",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "3:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G27",
+      "offering_id": "O-027",
+      "source_cell": "G27",
+      "weekday": "Tue",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J27",
+      "offering_id": "O-027",
+      "source_cell": "J27",
+      "weekday": "Fri",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G28",
+      "offering_id": "O-028",
+      "source_cell": "G28",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F29",
+      "offering_id": "O-029",
+      "source_cell": "F29",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H30",
+      "offering_id": "O-030",
+      "source_cell": "H30",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "E-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G31",
+      "offering_id": "O-031",
+      "source_cell": "G31",
+      "weekday": "Tue",
+      "start_raw": "12:30",
+      "end_raw": "1:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I31",
+      "offering_id": "O-031",
+      "source_cell": "I31",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H33",
+      "offering_id": "O-033",
+      "source_cell": "H33",
+      "weekday": "Wed",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I33",
+      "offering_id": "O-033",
+      "source_cell": "I33",
+      "weekday": "Thu",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H34",
+      "offering_id": "O-034",
+      "source_cell": "H34",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G35",
+      "offering_id": "O-035",
+      "source_cell": "G35",
+      "weekday": "Tue",
+      "start_raw": "1:30",
+      "end_raw": "2:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I35",
+      "offering_id": "O-035",
+      "source_cell": "I35",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G36",
+      "offering_id": "O-036",
+      "source_cell": "G36",
+      "weekday": "Tue",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F37",
+      "offering_id": "O-037",
+      "source_cell": "F37",
+      "weekday": "Mon",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F38",
+      "offering_id": "O-038",
+      "source_cell": "F38",
+      "weekday": "Mon",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G38",
+      "offering_id": "O-038",
+      "source_cell": "G38",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G39",
+      "offering_id": "O-039",
+      "source_cell": "G39",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I40",
+      "offering_id": "O-040",
+      "source_cell": "I40",
+      "weekday": "Thu",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F42",
+      "offering_id": "O-042",
+      "source_cell": "F42",
+      "weekday": "Mon",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G42",
+      "offering_id": "O-042",
+      "source_cell": "G42",
+      "weekday": "Tue",
+      "start_raw": "1:30",
+      "end_raw": "2:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G43",
+      "offering_id": "O-043",
+      "source_cell": "G43",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H44",
+      "offering_id": "O-044",
+      "source_cell": "H44",
+      "weekday": "Wed",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J44",
+      "offering_id": "O-044",
+      "source_cell": "J44",
+      "weekday": "Fri",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F45",
+      "offering_id": "O-045",
+      "source_cell": "F45",
+      "weekday": "Mon",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F46",
+      "offering_id": "O-046",
+      "source_cell": "F46",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F47",
+      "offering_id": "O-047",
+      "source_cell": "F47",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G47",
+      "offering_id": "O-047",
+      "source_cell": "G47",
+      "weekday": "Tue",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J48",
+      "offering_id": "O-048",
+      "source_cell": "J48",
+      "weekday": "Fri",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H49",
+      "offering_id": "O-049",
+      "source_cell": "H49",
+      "weekday": "Wed",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H51",
+      "offering_id": "O-051",
+      "source_cell": "H51",
+      "weekday": "Wed",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J51",
+      "offering_id": "O-051",
+      "source_cell": "J51",
+      "weekday": "Fri",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G52",
+      "offering_id": "O-052",
+      "source_cell": "G52",
+      "weekday": "Tue",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I52",
+      "offering_id": "O-052",
+      "source_cell": "I52",
+      "weekday": "Thu",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I53",
+      "offering_id": "O-053",
+      "source_cell": "I53",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G54",
+      "offering_id": "O-054",
+      "source_cell": "G54",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I55",
+      "offering_id": "O-055",
+      "source_cell": "I55",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H56",
+      "offering_id": "O-056",
+      "source_cell": "H56",
+      "weekday": "Wed",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J56",
+      "offering_id": "O-056",
+      "source_cell": "J56",
+      "weekday": "Fri",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G57",
+      "offering_id": "O-057",
+      "source_cell": "G57",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H58",
+      "offering_id": "O-058",
+      "source_cell": "H58",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J58",
+      "offering_id": "O-058",
+      "source_cell": "J58",
+      "weekday": "Fri",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I60",
+      "offering_id": "O-060",
+      "source_cell": "I60",
+      "weekday": "Thu",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J60",
+      "offering_id": "O-060",
+      "source_cell": "J60",
+      "weekday": "Fri",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F61",
+      "offering_id": "O-061",
+      "source_cell": "F61",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G61",
+      "offering_id": "O-061",
+      "source_cell": "G61",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G62",
+      "offering_id": "O-062",
+      "source_cell": "G62",
+      "weekday": "Tue",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I62",
+      "offering_id": "O-062",
+      "source_cell": "I62",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F63",
+      "offering_id": "O-063",
+      "source_cell": "F63",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J64",
+      "offering_id": "O-064",
+      "source_cell": "J64",
+      "weekday": "Fri",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I65",
+      "offering_id": "O-065",
+      "source_cell": "I65",
+      "weekday": "Thu",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I66",
+      "offering_id": "O-066",
+      "source_cell": "I66",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J66",
+      "offering_id": "O-066",
+      "source_cell": "J66",
+      "weekday": "Fri",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F67",
+      "offering_id": "O-067",
+      "source_cell": "F67",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "SL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F69",
+      "offering_id": "O-069",
+      "source_cell": "F69",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "FT4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H69",
+      "offering_id": "O-069",
+      "source_cell": "H69",
+      "weekday": "Wed",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F70",
+      "offering_id": "O-070",
+      "source_cell": "F70",
+      "weekday": "Mon",
+      "start_raw": "3:30",
+      "end_raw": "4:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H70",
+      "offering_id": "O-070",
+      "source_cell": "H70",
+      "weekday": "Wed",
+      "start_raw": "9:30",
+      "end_raw": "11:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F71",
+      "offering_id": "O-071",
+      "source_cell": "F71",
+      "weekday": "Mon",
+      "start_raw": "1:30",
+      "end_raw": "3:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I71",
+      "offering_id": "O-071",
+      "source_cell": "I71",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "3:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H72",
+      "offering_id": "O-072",
+      "source_cell": "H72",
+      "weekday": "Wed",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F73",
+      "offering_id": "O-073",
+      "source_cell": "F73",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J74",
+      "offering_id": "O-074",
+      "source_cell": "J74",
+      "weekday": "Fri",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F75",
+      "offering_id": "O-075",
+      "source_cell": "F75",
+      "weekday": "Mon",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I75",
+      "offering_id": "O-075",
+      "source_cell": "I75",
+      "weekday": "Thu",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I76",
+      "offering_id": "O-076",
+      "source_cell": "I76",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "SL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J78",
+      "offering_id": "O-078",
+      "source_cell": "J78",
+      "weekday": "Fri",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G79",
+      "offering_id": "O-079",
+      "source_cell": "G79",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "SL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G80",
+      "offering_id": "O-080",
+      "source_cell": "G80",
+      "weekday": "Tue",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G81",
+      "offering_id": "O-081",
+      "source_cell": "G81",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F82",
+      "offering_id": "O-082",
+      "source_cell": "F82",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F83",
+      "offering_id": "O-083",
+      "source_cell": "F83",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J84",
+      "offering_id": "O-084",
+      "source_cell": "J84",
+      "weekday": "Fri",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-J85",
+      "offering_id": "O-085",
+      "source_cell": "J85",
+      "weekday": "Fri",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F86",
+      "offering_id": "O-086",
+      "source_cell": "F86",
+      "weekday": "Mon",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H86",
+      "offering_id": "O-086",
+      "source_cell": "H86",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F89",
+      "offering_id": "O-089",
+      "source_cell": "F89",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H90",
+      "offering_id": "O-090",
+      "source_cell": "H90",
+      "weekday": "Wed",
+      "start_raw": "11:30",
+      "end_raw": "2:25",
+      "room_code": "SL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F91",
+      "offering_id": "O-091",
+      "source_cell": "F91",
+      "weekday": "Mon",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G91",
+      "offering_id": "O-091",
+      "source_cell": "G91",
+      "weekday": "Tue",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F92",
+      "offering_id": "O-092",
+      "source_cell": "F92",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F93",
+      "offering_id": "O-093",
+      "source_cell": "F93",
+      "weekday": "Mon",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G94",
+      "offering_id": "O-094",
+      "source_cell": "G94",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G95",
+      "offering_id": "O-095",
+      "source_cell": "G95",
+      "weekday": "Tue",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I98",
+      "offering_id": "O-098",
+      "source_cell": "I98",
+      "weekday": "Thu",
+      "start_raw": "2:30",
+      "end_raw": "4:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I99",
+      "offering_id": "O-099",
+      "source_cell": "I99",
+      "weekday": "Thu",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "PL1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H100",
+      "offering_id": "O-100",
+      "source_cell": "H100",
+      "weekday": "Wed",
+      "start_raw": "12:30",
+      "end_raw": "2:25",
+      "room_code": "F2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I100",
+      "offering_id": "O-100",
+      "source_cell": "I100",
+      "weekday": "Thu",
+      "start_raw": "1:30",
+      "end_raw": "2:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-I101",
+      "offering_id": "O-101",
+      "source_cell": "I101",
+      "weekday": "Thu",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "FT5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H102",
+      "offering_id": "O-102",
+      "source_cell": "H102",
+      "weekday": "Wed",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G103",
+      "offering_id": "O-103",
+      "source_cell": "G103",
+      "weekday": "Tue",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H104",
+      "offering_id": "O-104",
+      "source_cell": "H104",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "11:25",
+      "room_code": "PL2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F107",
+      "offering_id": "O-107",
+      "source_cell": "F107",
+      "weekday": "Mon",
+      "start_raw": "11:30",
+      "end_raw": "12:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H107",
+      "offering_id": "O-107",
+      "source_cell": "H107",
+      "weekday": "Wed",
+      "start_raw": "10:30",
+      "end_raw": "12:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G108",
+      "offering_id": "O-108",
+      "source_cell": "G108",
+      "weekday": "Tue",
+      "start_raw": "3:30",
+      "end_raw": "4:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H108",
+      "offering_id": "O-108",
+      "source_cell": "H108",
+      "weekday": "Wed",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "F5"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G109",
+      "offering_id": "O-109",
+      "source_cell": "G109",
+      "weekday": "Tue",
+      "start_raw": "11:30",
+      "end_raw": "1:25",
+      "room_code": "FT7"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H110",
+      "offering_id": "O-110",
+      "source_cell": "H110",
+      "weekday": "Wed",
+      "start_raw": "2:30",
+      "end_raw": "5:25",
+      "room_code": "NW-L"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F111",
+      "offering_id": "O-111",
+      "source_cell": "F111",
+      "weekday": "Mon",
+      "start_raw": "8:30",
+      "end_raw": "9:25",
+      "room_code": "F3"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G111",
+      "offering_id": "O-111",
+      "source_cell": "G111",
+      "weekday": "Tue",
+      "start_raw": "1:30",
+      "end_raw": "3:25",
+      "room_code": "F4"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F112",
+      "offering_id": "O-112",
+      "source_cell": "F112",
+      "weekday": "Mon",
+      "start_raw": "10:30",
+      "end_raw": "11:25",
+      "room_code": "B2"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-G112",
+      "offering_id": "O-112",
+      "source_cell": "G112",
+      "weekday": "Tue",
+      "start_raw": "8:30",
+      "end_raw": "10:25",
+      "room_code": "B1"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-F114",
+      "offering_id": "O-114",
+      "source_cell": "F114",
+      "weekday": "Mon",
+      "start_raw": "4:30",
+      "end_raw": "7:25",
+      "room_code": "T6"
+    },
+    {
+      "source_classification": "REAL",
+      "id": "M-H115",
+      "offering_id": "O-115",
+      "source_cell": "H115",
+      "weekday": "Wed",
+      "start_raw": "4:30",
+      "end_raw": "7:25",
+      "room_code": "T6"
+    }
+  ]
+}
