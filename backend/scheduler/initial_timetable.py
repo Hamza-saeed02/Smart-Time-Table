@@ -8,7 +8,7 @@ nearby times and compatible rooms.  It never drops a required block silently.
 
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from time import perf_counter
 
@@ -23,6 +23,9 @@ from .constraints import (
 )
 from .inputs import WEEKDAYS, Meeting, MeetingBlock, SchedulingInputs
 from .rescheduling import FieldChange, ReschedulingChanges, compare_rescheduling
+
+
+GENERATION_MODES = ("reference", "scratch")
 
 
 class ConstructionStatus(StrEnum):
@@ -172,6 +175,7 @@ def construct_initial_timetable(
     inputs: SchedulingInputs,
     *,
     preferred_rooms: Sequence[str] | None = None,
+    generation_mode: str = "reference",
 ) -> InitialTimetable:
     """Repair the published baseline and validate the complete candidate.
 
@@ -180,6 +184,10 @@ def construct_initial_timetable(
     preferences are tried first at a new placement unless explicitly overridden.
     Every placement must still pass the full placement check.
     """
+    if generation_mode not in GENERATION_MODES:
+        raise ValueError(f"Unknown generation mode {generation_mode!r}")
+    if generation_mode == "scratch":
+        inputs = replace(inputs, published=())
     started = perf_counter()
     if preferred_rooms is None:
         preferred_rooms = inputs.preferred_rooms
@@ -256,9 +264,11 @@ def construct_initial_timetable(
 
 
 def construct_real_timetable(
-    dataset_path, settings_path, **overrides,
+    dataset_path, settings_path, *, generation_mode="reference", **overrides,
 ) -> InitialTimetable:
     """Convenience wrapper for CLI/UI use with the normalized JSON files."""
     from .inputs import load_inputs
 
-    return construct_initial_timetable(load_inputs(dataset_path, settings_path, **overrides))
+    return construct_initial_timetable(
+        load_inputs(dataset_path, settings_path, **overrides), generation_mode=generation_mode,
+    )

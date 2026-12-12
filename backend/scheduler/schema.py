@@ -8,17 +8,49 @@ verification (whether that value has been confirmed).
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import date
 from math import isfinite
+import re
 
 SCHEMA_VERSION = "2.0"
+ROOM_MATRIX_SCHEMA_VERSION = "2.1"
+ROOM_OCCUPANCY_SCHEMA_VERSION = "2.2"
 POLICY_SCHEMA_VERSION = "1.0"
 VERIFICATION_VALUES = frozenset({"VERIFIED", "UNVERIFIED", "UNKNOWN"})
 IDENTITY_VALUES = frozenset({"CONFIRMED", "PROVISIONAL_ALIAS", "UNRESOLVED", "SYNTHETIC", "UNKNOWN"})
 DEFAULT_SOFT_WEIGHTS = {
-    "gaps": 25, "consecutive_lectures": 15, "teacher_preferences": 15,
-    "spread": 15, "teacher_workload": 15, "late_lectures": 5, "room_changes": 10,
+    "gaps": 25, "consecutive_periods": 16, "attendance_days": 16,
+    "student_workload": 10, "preferred_hours": 8, "teacher_preferences": 8,
+    "spread": 5, "teacher_workload": 7, "room_changes": 5,
 }
+_LEGACY_WEIGHT_NAMES = {"consecutive_lectures": "consecutive_periods", "late_lectures": "preferred_hours"}
+ROOM_SLOT_STATUSES = ("AVAILABLE", "UNAVAILABLE", "UNKNOWN")
+
+
+def legacy_staff_matrix(dataset):
+    """Identify the historical booking counts that older staff imports labeled as availability."""
+    matrix = dataset.get("room_availability_matrix") or {}
+    source = matrix.get("source") or {}
+    return isinstance(source, Mapping) and source.get("sheet") == "day by day" and source.get("legend_confirmed") == {
+        "1": "AVAILABLE", "0": "UNAVAILABLE",
+    }
+
+
+@dataclass(frozen=True)
+class StudentConveniencePolicy:
+    earliest_start: int | None = None
+    latest_finish: int | None = None
+    max_daily_contact_minutes: int | None = None
+    enforce_time_window: bool = False
+
+    def outside_window_parts(self, start, end):
+        early = max(0, self.earliest_start - start) if self.earliest_start is not None else 0
+        late = max(0, end - self.latest_finish) if self.latest_finish is not None else 0
+        return early, late
+
+    def outside_window_minutes(self, start, end):
+        return sum(self.outside_window_parts(start, end))
 
 
 class SchemaError(ValueError):
@@ -68,6 +100,16 @@ def _required_int(record, key, path, minimum=0):
     if value is None:
         _fail(f"{path}.{key}", f"must be an integer >= {minimum}")
     return value
+
+
+def clock_minutes(clock):
+    try:
+        hour, minute = map(int, clock.split(":"))
+    except (AttributeError, ValueError) as error:
+        raise ValueError(f"Invalid calendar time: {clock!r}") from error
+    if not (0 <= hour <= 24 and 0 <= minute < 60 and (hour < 24 or minute == 0)):
+        raise ValueError(f"Invalid calendar time: {clock!r}")
+    return hour * 60 + minute
 
 
 def _verification(record, path, field="verification"):
@@ -124,6 +166,33 @@ def offering_members(offering, field, path="offering"):
     return tuple(members)
 
 
+def teacher_person_key(record):
+    """Identity key for display headcounts: declared aliases and exact-name duplicates share a person.
+
+    Scheduling keeps every label distinct (unverified identities remain separate in
+    ``constraints``); this key only affects reported teacher numbers.
+    """
+    identity = record.get("identity") if isinstance(record.get("identity"), Mapping) else {}
+    if identity.get("status") == "PROVISIONAL_ALIAS":
+        return ("alias", identity.get("group_id") or record.get("id"))
+    label = str(record.get("label") or "").lower()
+    label = re.sub(r"\(.*?\)", " ", label)
+    label = re.sub(r"\bodl\b", " ", label)
+    label = re.sub(r"\b(?:mr|ms|mrs|miss|dr|prof)\b\.?", " ", label)
+    label = re.sub(r"[^a-z ]", " ", label)
+    normalized = " ".join(label.split())
+    return ("name", normalized) if normalized else ("id", record.get("id"))
+
+
+def unique_teacher_count(records, teacher_ids=None):
+    """Count distinct people behind teacher labels, optionally restricted to ``teacher_ids``."""
+    ids = None if teacher_ids is None else set(teacher_ids)
+    return len({
+        teacher_person_key(row) for row in records
+        if isinstance(row, Mapping) and (ids is None or row.get("id") in ids)
+    })
+
+
 def session_length(session, path):
     if type(session) is int and session > 0:
         return session, None
@@ -138,10 +207,50 @@ def session_length(session, path):
 def validate_soft_weights(weights):
     _mapping(weights, "soft_weights")
     for name, value in weights.items():
-        if name not in DEFAULT_SOFT_WEIGHTS:
+        if name not in DEFAULT_SOFT_WEIGHTS and name not in _LEGACY_WEIGHT_NAMES:
             _fail("soft_weights", f"unknown penalty {name!r}")
         if type(value) not in (float, int) or not 0 <= value <= 10000 or not isfinite(value):
             _fail(f"soft_weights.{name}", "must be a finite number from 0 to 10000")
+
+
+def resolve_soft_weights(*sources):
+    weights = DEFAULT_SOFT_WEIGHTS.copy()
+    for source in sources:
+        validate_soft_weights(source)
+        for name, value in source.items():
+            replacement = _LEGACY_WEIGHT_NAMES.get(name)
+            if replacement is None:
+                weights[name] = value
+            elif replacement not in source:
+                weights[replacement] = value
+    return weights
+
+
+def student_convenience_policy(policies):
+    path = "policies.student_convenience"
+    record = _mapping(policies.get("student_convenience", {}), path)
+    unknown = record.keys() - {
+        "preferred_earliest_start", "preferred_latest_finish", "preferred_max_daily_contact_minutes", "enforce_time_window",
+    }
+    if unknown:
+        _fail(path, f"unknown setting: {next(iter(unknown))!r}")
+    hours = []
+    for field in ("preferred_earliest_start", "preferred_latest_finish"):
+        value = record.get(field)
+        try:
+            hours.append(clock_minutes(value) if value is not None else None)
+        except ValueError:
+            _fail(f"{path}.{field}", "must be a valid HH:MM time or null")
+    start, finish = hours
+    if start is not None and finish is not None and start >= finish:
+        _fail(path, "preferred_earliest_start must be before preferred_latest_finish")
+    maximum = _optional_int(record, "preferred_max_daily_contact_minutes", path, minimum=1)
+    if maximum is not None and maximum > 24 * 60:
+        _fail(f"{path}.preferred_max_daily_contact_minutes", "must not exceed 1440")
+    enforce = record.get("enforce_time_window", False)
+    if type(enforce) is not bool or (enforce and start is None and finish is None):
+        _fail(f"{path}.enforce_time_window", "must be boolean and requires a preferred time when true")
+    return StudentConveniencePolicy(start, finish, maximum, enforce)
 
 
 def validate_policies(policies: Mapping, *, component_types: set[str] | None = None) -> None:
@@ -168,13 +277,15 @@ def validate_policies(policies: Mapping, *, component_types: set[str] | None = N
     if "verification" in policies:
         _verification(policies, "policies")
     validate_soft_weights(policies.get("soft_weights", {}))
+    student_convenience_policy(policies)
 
 
 def validate_canonical_dataset(document: Mapping) -> None:
     """Validate a canonical profile dataset without mutating it."""
     _mapping(document, "dataset")
-    if document.get("schema_version") != SCHEMA_VERSION:
-        _fail("dataset.schema_version", f"must be {SCHEMA_VERSION!r}")
+    versions = (SCHEMA_VERSION, ROOM_MATRIX_SCHEMA_VERSION, ROOM_OCCUPANCY_SCHEMA_VERSION)
+    if document.get("schema_version") not in versions:
+        _fail("dataset.schema_version", f"must be one of {versions}")
 
     institution = _mapping(_require(document, "institution", "dataset"), "dataset.institution")
     _required_string(institution, "id", "dataset.institution")
@@ -236,6 +347,36 @@ def validate_canonical_dataset(document: Mapping) -> None:
 
     rooms = _list(_require(document, "rooms", "dataset"), "dataset.rooms")
     room_codes = _unique(rooms, "code", "dataset.rooms")
+    if "room_availability_matrix" in document:
+        path = "dataset.room_availability_matrix"
+        matrix = _mapping(document["room_availability_matrix"], path)
+        if matrix.get("source") is not None:
+            source = _mapping(matrix["source"], f"{path}.source")
+            if "verification" in source:
+                _verification(source, f"{path}.source")
+        observations = _mapping(_require(matrix, "rooms", path), f"{path}.rooms")
+        if observations.keys() - room_codes:
+            _fail(f"{path}.rooms", "references an unknown room")
+        for code, entries in observations.items():
+            room_path = f"{path}.rooms.{code}"
+            for index, entry in enumerate(_list(entries, room_path)):
+                entry_path = f"{room_path}[{index}]"
+                _mapping(entry, entry_path)
+                for key in ("weekday", "start", "end"):
+                    _required_string(entry, key, entry_path)
+                if entry.get("status") not in ROOM_SLOT_STATUSES:
+                    _fail(f"{entry_path}.status", f"must be one of {', '.join(ROOM_SLOT_STATUSES)}")
+                if "source_cell" in entry:
+                    _required_string(entry, "source_cell", entry_path)
+                if "verification" in entry:
+                    _verification(entry, entry_path)
+    if "room_occupancy_evidence" in document:
+        path = "dataset.room_occupancy_evidence"
+        evidence = _mapping(document["room_occupancy_evidence"], path)
+        if document["schema_version"] != ROOM_OCCUPANCY_SCHEMA_VERSION:
+            _fail(path, f"requires dataset schema {ROOM_OCCUPANCY_SCHEMA_VERSION}")
+        _mapping(_require(evidence, "source", path), f"{path}.source")
+        _list(_require(evidence, "cells", path), f"{path}.cells")
     for index, closure in enumerate(closures):
         if "room_code" in closure and closure["room_code"] not in room_codes:
             _fail(f"dataset.calendar.closures[{index}].room_code", "references an unknown room")
@@ -250,7 +391,15 @@ def validate_canonical_dataset(document: Mapping) -> None:
             if room.get(field) is not None:
                 _verification(room, path, field)
         if room.get("availability") is not None:
-            _verify_record(room["availability"], f"{path}.availability")
+            availability = room["availability"]
+            _verify_record(availability, f"{path}.availability")
+            if "authorized_windows" in availability:
+                windows_path = f"{path}.availability.authorized_windows"
+                for index, window in enumerate(_list(availability["authorized_windows"], windows_path)):
+                    window_path = f"{windows_path}[{index}]"
+                    _mapping(window, window_path)
+                    for key in ("weekday", "start", "end"):
+                        _required_string(window, key, window_path)
 
     groups = _list(_require(document, "groups", "dataset"), "dataset.groups")
     group_ids = _unique(groups, "id", "dataset.groups")
@@ -368,6 +517,10 @@ def validate_canonical_dataset(document: Mapping) -> None:
     for index, meeting in enumerate(baseline):
         path = f"dataset.baseline[{index}]"
         _verify_record(meeting, path)
+        if "occupancy_verification" in meeting:
+            if document["schema_version"] != ROOM_OCCUPANCY_SCHEMA_VERSION:
+                _fail(path, f"occupancy_verification requires dataset schema {ROOM_OCCUPANCY_SCHEMA_VERSION}")
+            _verification(meeting, path, "occupancy_verification")
         offering_id = _required_string(meeting, "offering_id", path)
         if offering_id not in session_counts:
             _fail(f"{path}.offering_id", "references an unknown offering")
@@ -382,6 +535,23 @@ def validate_canonical_dataset(document: Mapping) -> None:
         seen_meetings.add(key)
         _required_string(meeting, "weekday", path)
         _required_string(meeting, "start", path)
+
+    if "published_room_bookings" in document:
+        path = "dataset.published_room_bookings"
+        if document["schema_version"] != ROOM_OCCUPANCY_SCHEMA_VERSION:
+            _fail(path, f"requires dataset schema {ROOM_OCCUPANCY_SCHEMA_VERSION}")
+        bookings = _list(document["published_room_bookings"], path)
+        _unique(bookings, "id", path)
+        for index, booking in enumerate(bookings):
+            entry = f"{path}[{index}]"
+            _verify_record(booking, entry)
+            for key in ("programme_id", "section", "weekday", "start", "end"):
+                _required_string(booking, key, entry)
+            if _required_string(booking, "room_code", entry) not in room_codes:
+                _fail(f"{entry}.room_code", "references an unknown room")
+            for key in ("teacher_label", "source_cell"):
+                if key in booking:
+                    _required_string(booking, key, entry)
 
     policies = document.get("policies")
     if policies is not None:

@@ -13,8 +13,11 @@ if str(ROOT) not in sys.path:
 
 from backend.profiles import ProfileError, ProfileStore  # noqa: E402
 from backend.application import TimetableApplication, timetable_csv  # noqa: E402
+from backend.adapters.bahria_staff import read_staff_workbook  # noqa: E402
 from backend.profiles.store import _atomic_write  # noqa: E402
-from backend.scheduler.optimizer import ALGORITHMS, SearchConfig  # noqa: E402
+from backend.scheduler.initial_timetable import GENERATION_MODES  # noqa: E402
+from backend.scheduler.optimizer import ALGORITHMS, DEFAULT_CANDIDATE_BUDGET, SearchConfig  # noqa: E402
+from backend.scheduler.schema import unique_teacher_count, validate_canonical_dataset  # noqa: E402
 
 
 def _document(path):
@@ -44,12 +47,13 @@ def _run(store, args):
     app = TimetableApplication(store)
     body = {
         "programme": args.programme, "semester": args.semester, "section": args.section,
-        "algorithm": args.algorithm, "baseline_id": args.baseline,
+        "algorithm": args.algorithm, "baseline_id": args.baseline, "scope": args.scope,
         "exceptions": [{"kind": kind, "id": resource, "period_id": slot} for kind, resource, slot in args.block],
         "config": {
             "repair": args.repair, "seed": args.seed, "iterations": args.iterations,
             "population_size": args.population_size, "mutation_rate": args.mutation_rate,
             "temperature": args.temperature, "cooling_rate": args.cooling_rate,
+            "generation_mode": args.generation_mode, "candidate_budget": args.candidate_budget,
             "weights": _document(args.weights) if args.weights else {},
         },
     }
@@ -58,15 +62,44 @@ def _run(store, args):
     result = app.generate(body)
     print(f"Profile: {result['profile_id']} ({result['institution']['name']} - {result['term']['label']})")
     print(f"Selection: {args.programme} semester {args.semester}, {args.section}")
+    if result["scope"] == "programme":
+        print(f"Scope: selected programme only; {result['fixed_external_bookings']} confirmed external bookings held fixed")
     print(f"Algorithm: {args.algorithm} (seed {args.seed})")
+    print(f"Starting method: {'repair' if args.repair else args.generation_mode}")
+    initialization = result["initialization"]
+    print(f"Initialization: {initialization['source']}; {len(initialization['meetings'])} seed meetings; "
+          f"{initialization['distinct_candidates']}/{initialization['population_size']} distinct initial candidates")
     print(f"Status: {result['status']}")
     print(f"Meetings: {len(result['meetings'])}/{result['required_meetings']} "
           f"(unresolved projects excluded: {result['unresolved_offerings']})")
     print(f"Validation: {result['validation']['status']}")
     print(f"Hard violations: {result['validation']['hard_violation_count']}")
+    room_findings = sum(issue["code"] in ("ROOM_UNAVAILABLE", "ROOM_SLOT_UNAVAILABLE", "ROOM_OUTSIDE_AUTHORIZED_WINDOW")
+                        for issue in result["validation"]["hard_violations"])
+    coverage = sum(issue["details"]["unknown_room_periods"] for issue in result["validation"]["warnings"]
+                   if issue["code"] == "ROOM_AVAILABILITY_UNKNOWN")
+    print(f"Room availability violations: {room_findings}; occupied room periods with unknown availability: {coverage}")
+    lab = result["lab_capacity"]
+    if lab["required"]:
+        print(f"Lab room capacity before shared teacher/section clashes: {lab['required']} required; "
+              f"{lab['theoretical']} theoretical, {lab['after_room_restrictions']} after confirmed restrictions, "
+              f"{lab['possible_upper_bound']} after fixed bookings ({lab['confirmed_usable']} confirmed, "
+              f"{lab['unknown_capacity']} additional dependent on unknown availability).")
+        print(f"Lab capacity assessment: {lab['status']}")
+    for warning in result["validation"]["warnings"]:
+        if warning["code"] in ("PROGRAMME_DATA_INCOMPLETE", "EXTERNAL_BOOKINGS_UNCONFIRMED", "LEGACY_OCCUPANCY_EVIDENCE"):
+            print(warning["message"])
+    print(f"Generation runtime: {result['runtime_seconds']:.3f}s; "
+          f"candidate proposals: {result['proposals']}/{result['candidate_budget']}")
     if result["changes"]:
         print(f"Mandatory corrections: {len(result['changes']['mandatory_corrections'])}")
         print(f"Optional changed meetings: {result['changes']['optional_changed_meetings']}")
+        comparison = result["changes"]["comparison"]
+        if comparison:
+            baseline = "saved repair baseline" if result["parent_id"] else "imported timetable"
+            print(f"Compared with {baseline}: {comparison['changed_meetings']}/{comparison['compared_meetings']} "
+                  f"changed; {comparison['day_changes']} day, {comparison['time_changes']} clock-time, "
+                  f"{comparison['room_changes']} room changes")
     if result["score"] is not None:
         initial = result["initial_score"]
         print(f"Soft penalty: {result['score']['soft']:.4f}; objective: {result['score']['objective']:.4f}")
@@ -88,6 +121,39 @@ def _run(store, args):
         _atomic_write(Path(args.export), timetable_csv(result).encode("utf-8-sig"))
         print(f"Exported {args.export}")
     return 0 if result["status"] == "COMPLETE" else 1
+
+
+def _import_staff(store, args):
+    profile_id = args.profile or store.active_profile_id()
+    if profile_id is None:
+        raise ProfileError("Open the target Bahria term profile before importing.")
+    workbook = args.workbook
+    if workbook is None:
+        expected = ROOT / "data" / "source" / "timeTableHaroon.xlsx"
+        workbook = expected if expected.is_file() else ROOT / "timeTableHaroon.xlsx"
+    loaded = store.load(profile_id)
+    dataset, report = read_staff_workbook(loaded, workbook, include_programmes=not args.matrix_only)
+    validate_canonical_dataset(dataset)
+    if args.report and args.report.exists():
+        raise ProfileError("Choose a new report path; the importer will not overwrite an existing file.")
+    if args.preview:
+        print("Preview: no profile revision written.")
+    elif dataset == loaded.dataset:
+        print(f"{profile_id} revision {loaded.revision} already contains this workbook.")
+    else:
+        saved = store.save_correction(
+            profile_id, dataset=dataset, expected_revision=loaded.revision,
+            note=f"Imported {workbook.name} ({report['source']['sha256']}) as published booking evidence; audited formula coverage separately from room availability.",
+        )
+        print(f"Imported into {profile_id} revision {saved.revision}.")
+    summary = json.dumps(report, indent=2, ensure_ascii=False)
+    if args.report:
+        with args.report.open("x", encoding="utf-8", newline="\n") as output:
+            json.dump({**report, "occupancy_evidence": dataset["room_occupancy_evidence"]}, output, indent=2, ensure_ascii=False)
+            output.write("\n")
+        print(f"Import report: {args.report}")
+    else:
+        print(summary)
 
 
 def main(argv=None):
@@ -121,6 +187,13 @@ def main(argv=None):
     import_command.add_argument("--default", action="store_true")
     import_command.add_argument("--replace", action="store_true")
 
+    staff = subparsers.add_parser("import-staff", help="Audit and import Bahria staff workbook booking evidence")
+    staff.add_argument("workbook", nargs="?", type=Path)
+    staff.add_argument("--profile", help="Target profile ID (default: the active profile)")
+    staff.add_argument("--preview", action="store_true", help="Inspect without writing a profile revision")
+    staff.add_argument("--matrix-only", action="store_true", help="Audit occupancy and programme evidence without adding requirements")
+    staff.add_argument("--report", type=Path, help="Write the import report to a new JSON file")
+
     correct = subparsers.add_parser("correct", help="Save a correction with an audit note")
     correct.add_argument("profile")
     correct.add_argument("--note", required=True)
@@ -132,10 +205,17 @@ def main(argv=None):
     run.add_argument("--programme", required=True)
     run.add_argument("--semester", required=True, type=int)
     run.add_argument("--section", required=True)
+    run.add_argument("--scope", choices=("term", "programme"), default="term",
+                     help="Schedule the full term, or restrict to the selected programme")
     defaults = SearchConfig()
     run.add_argument("--algorithm", choices=ALGORITHMS, default="initial")
+    run.add_argument("--starting-method", "--generation-mode", dest="generation_mode", choices=GENERATION_MODES,
+                     default=defaults.generation_mode, help="Reuse published placements or generate from scratch")
     run.add_argument("--seed", type=int, default=defaults.seed)
-    run.add_argument("--iterations", type=int, default=defaults.iterations, help="GA generations or SA steps")
+    budget = run.add_mutually_exclusive_group()
+    budget.add_argument("--candidate-budget", type=int,
+                        help=f"Shared GA/SA proposal limit (default: {DEFAULT_CANDIDATE_BUDGET})")
+    budget.add_argument("--iterations", type=int, help="Explicit GA generations or SA steps")
     run.add_argument("--population-size", type=int, default=defaults.population_size)
     run.add_argument("--mutation-rate", type=float, default=defaults.mutation_rate)
     run.add_argument("--temperature", type=float, default=defaults.temperature)
@@ -172,7 +252,7 @@ def main(argv=None):
                 f"groups={len(loaded.dataset['groups'])}, "
                 f"offerings={len(loaded.dataset['offerings'])}, "
                 f"rooms={len(loaded.dataset['rooms'])}, "
-                f"teachers={len(loaded.dataset['teachers'])}"
+                f"teachers={unique_teacher_count(loaded.dataset['teachers'])}"
             )
         elif args.command == "activate":
             store.activate(args.profile)
@@ -206,6 +286,8 @@ def main(argv=None):
                 curriculum=_document(args.curriculum) if args.curriculum else None,
             )
             print(f"Saved {summary.profile_id} revision {summary.revision}")
+        elif args.command == "import-staff":
+            _import_staff(store, args)
         elif args.command == "run":
             return _run(store, args)
         elif args.command == "timetables":

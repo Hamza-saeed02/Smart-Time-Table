@@ -22,6 +22,7 @@ from backend.scheduler.curriculum import CurriculumRoadmap, get_semester, roadma
 from backend.scheduler.inputs import SchedulingInputs, build_inputs_from_profile
 from backend.scheduler.schema import (
     SchemaError,
+    unique_teacher_count,
     validate_canonical_dataset,
     validate_policies,
 )
@@ -754,11 +755,14 @@ class ProfileStore:
         policies: Mapping | None = None,
         curriculum: Mapping | None = None,
         saved_at: str | None = None,
+        expected_revision: int | None = None,
     ) -> ProfileSummary:
         """Persist a reviewed correction with a revision number and audit note."""
         if not isinstance(note, str) or not note.strip():
             raise ProfileError("A correction requires a non-empty audit note.")
         loaded = self.load(profile_id)
+        if expected_revision is not None and loaded.revision != expected_revision:
+            raise ProfileError(f"Profile {profile_id!r} changed during import; review the latest revision and retry.")
         now = saved_at or utc_now()
         revision = loaded.revision + 1
         record = _record_revision(loaded.import_record, revision, now, note.strip())
@@ -769,6 +773,126 @@ class ProfileStore:
             "import": record,
         }
         return self._commit_revision(profile_id, documents, revision, now, loaded.is_default, previous=loaded)
+
+    @_serialized
+    def add_teacher(
+        self, profile_id: str, *, teacher_id: str, label: str, note: str, saved_at: str | None = None,
+    ) -> ProfileSummary:
+        """Append a manually entered teacher through the validated revision pipeline."""
+        if not isinstance(teacher_id, str) or not teacher_id.strip():
+            raise ProfileError("A teacher ID is required.")
+        if not isinstance(label, str) or not label.strip():
+            raise ProfileError("A teacher name is required.")
+        teacher_id, label = teacher_id.strip(), label.strip()
+        dataset = self.load(profile_id).dataset
+        if any(row.get("id") == teacher_id for row in dataset["teachers"]):
+            raise ProfileError(f"Teacher {teacher_id!r} already exists.")
+        teacher = {
+            "id": teacher_id,
+            "label": label,
+            "identity": {"status": "CONFIRMED"},
+            "availability": {"verification": "UNKNOWN", "unavailable_period_ids": [], "unavailable_windows": []},
+            "preferences": None,
+            "provenance": "MANUAL",
+            "verification": "UNKNOWN",
+        }
+        correction = {**dataset, "teachers": [*dataset["teachers"], teacher]}
+        return self.save_correction(profile_id, note=note, dataset=correction, saved_at=saved_at)
+
+    @_serialized
+    def add_period(
+        self,
+        profile_id: str,
+        *,
+        period_id: str,
+        weekday: str,
+        start: str,
+        end: str,
+        note: str,
+        allowed_group_tags: list | None = None,
+        saved_at: str | None = None,
+    ) -> ProfileSummary:
+        """Append a calendar period; derived links and teaching sets are rebuilt on save."""
+        from backend.scheduler.inputs import WEEKDAYS, TimeWindow, clock_minutes
+
+        if not isinstance(period_id, str) or not period_id.strip():
+            raise ProfileError("A period ID is required.")
+        period_id = period_id.strip()
+        if weekday not in WEEKDAYS:
+            raise ProfileError(f"Choose a weekday from {', '.join(WEEKDAYS)}.")
+        dataset = self.load(profile_id).dataset
+        calendar = dict(dataset["calendar"])
+        periods = list(calendar["periods"])
+        if any(row.get("id") == period_id for row in periods):
+            raise ProfileError(f"Calendar period {period_id!r} already exists.")
+        try:
+            begin, finish = clock_minutes(start), clock_minutes(end)
+        except ValueError as error:
+            raise ProfileError(str(error)) from error
+        if finish <= begin:
+            raise ProfileError("The period must end after it starts.")
+        slot_minutes = calendar.get("single_period_elapsed_minutes")
+        if slot_minutes is not None and finish - begin != slot_minutes:
+            raise ProfileError(f"This calendar uses {slot_minutes}-minute periods; the new period must match.")
+        window = TimeWindow(weekday, begin, finish)
+        for row in periods:
+            other = TimeWindow(row["weekday"], clock_minutes(row["start"]), clock_minutes(row["end"]))
+            if other.weekday == weekday and other.start == begin:
+                raise ProfileError(f"Period {row['id']} already starts at {start}.")
+            if other.overlaps(window):
+                raise ProfileError(f"Period {row['id']} overlaps {weekday} {start}-{end}.")
+        tags = allowed_group_tags or []
+        if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag for tag in tags):
+            raise ProfileError("Allowed group tags must be a list of non-empty strings.")
+        period = {
+            "id": period_id, "weekday": weekday, "start": start, "end": end,
+            "allowed_group_tags": list(tags), "provenance": "MANUAL", "verification": "UNKNOWN",
+        }
+        calendar["periods"] = [*periods, period]
+        if calendar.get("teaching_period_ids") is not None:
+            calendar["teaching_period_ids"] = [*calendar["teaching_period_ids"], period_id]
+        return self.save_correction(profile_id, note=note, dataset={**dataset, "calendar": calendar}, saved_at=saved_at)
+
+    def statistics(self, profile_id: str) -> dict:
+        """Summarise the active profile for the UI data overview."""
+        loaded = self.load(profile_id)
+        dataset = loaded.dataset
+        periods = dataset["calendar"]["periods"]
+        approved = dataset["calendar"].get("teaching_period_ids")
+        teaching = len(periods) if approved is None else len([pid for pid in periods if pid["id"] in approved])
+        offerings = dataset.get("offerings", [])
+        sessions = unresolved = 0
+        for offering in offerings:
+            rows = offering.get("sessions")
+            if rows and not offering.get("unresolved_reason"):
+                sessions += len(rows)
+            elif not rows or offering.get("unresolved_reason"):
+                unresolved += 1
+        electives = [row for row in offerings if isinstance(row.get("elective"), Mapping) and row.get("elective")]
+        elective_sessions = sum(
+            len(row["sessions"]) for row in electives if row.get("sessions") and not row.get("unresolved_reason")
+        )
+        return {
+            "profile_id": profile_id,
+            "revision": loaded.revision,
+            "teachers": unique_teacher_count(dataset.get("teachers", [])),
+            "teacher_labels": len(dataset.get("teachers", [])),
+            "periods": len(periods),
+            "teaching_periods": teaching,
+            "days": len({row["weekday"] for row in periods}),
+            "rooms": len(dataset.get("rooms", [])),
+            "sections": len(dataset.get("groups", [])),
+            "groups": len(dataset.get("groups", [])),
+            "electives": len(electives),
+            "elective_sessions": elective_sessions,
+            "courses": len(dataset.get("courses", [])),
+            "offerings": len(offerings),
+            "sessions": sessions,
+            "unresolved_offerings": unresolved,
+            "resources": len(dataset.get("resources", [])),
+            "baseline_sessions": len(dataset.get("baseline", [])),
+            "closures": len(dataset["calendar"].get("closures", [])),
+        }
 
     @_serialized
     def recover(self, profile_id: str) -> ProfileSummary:

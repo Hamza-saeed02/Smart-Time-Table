@@ -9,19 +9,22 @@ from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 from backend.application import timetable_csv
+from backend.comparison_lab import ComparisonLab
+from backend.comparison_reports import academic_report, comparison_csv
 from backend.profiles import ProfileError, ProfileNotFoundError
 
 
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/comparison.js": ("comparison.js", "text/javascript; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
 }
 MAX_BODY = 16 * 1024 * 1024
 
 
 def create_server(address, app, assets):
-    static = {url: ((assets / name).read_bytes(), mime) for url, (name, mime) in ASSETS.items()}
+    lab = ComparisonLab(app)
     recent = OrderedDict()
     recent_lock = Lock()
 
@@ -65,12 +68,43 @@ def create_server(address, app, assets):
             route = urlsplit(self.path)
             query = {key: values[0] for key, values in parse_qs(route.query).items()}
             try:
-                if route.path in static:
-                    return self._response(HTTPStatus.OK, *static[route.path])
+                if route.path in ASSETS:
+                    name, mime = ASSETS[route.path]
+                    try:
+                        data = (assets / name).read_bytes()
+                    except FileNotFoundError:
+                        return self._json(HTTPStatus.NOT_FOUND, {"error": "Frontend asset missing; rebuild the frontend."})
+                    return self._response(HTTPStatus.OK, data, mime)
                 if route.path == "/api/state":
                     return self._json(HTTPStatus.OK, app.state())
                 if route.path == "/api/profile":
                     return self._json(HTTPStatus.OK, app.profile_documents(query.get("id")))
+                if route.path == "/api/stats":
+                    return self._json(HTTPStatus.OK, app.statistics(query.get("id")))
+                if route.path == "/api/staff-import-report":
+                    report = app.staff_import_report(query.get("id"), evidence=query.get("evidence") == "1")
+                    return self._json(HTTPStatus.OK, report)
+                if route.path == "/api/room-availability":
+                    return self._json(HTTPStatus.OK, app.room_availability(query.get("id")))
+                if route.path == "/api/experiments":
+                    return self._json(HTTPStatus.OK, lab.history())
+                if route.path == "/api/experiment":
+                    return self._json(HTTPStatus.OK, lab.view(query.get("id")))
+                if route.path == "/api/experiment/progress":
+                    return self._json(HTTPStatus.OK, lab.progress(query.get("id")))
+                if route.path == "/api/experiment-timetable":
+                    return self._json(HTTPStatus.OK, lab.timetable(query.get("id"), int(query.get("seed", "")), query.get("algorithm")))
+                if route.path in ("/api/experiment/csv", "/api/experiment/report"):
+                    record = lab.record(query.get("id"))
+                    if record["status"] == "running":
+                        raise ProfileError("The comparison is still running. Exports are available after it stops.")
+                    filename = f"smart-time-table-generator-{record['config']['starting_method']}-{record['id']}"
+                    if route.path.endswith("/csv"):
+                        return self._response(HTTPStatus.OK, comparison_csv(record), "text/csv; charset=utf-8",
+                                              filename=filename + ".csv")
+                    return self._response(HTTPStatus.OK, academic_report(record),
+                                          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                          filename=filename + ".docx")
                 if route.path == "/api/timetable":
                     return self._json(HTTPStatus.OK, app.active_revision(query.get("id")))
                 if route.path == "/api/export":
@@ -90,6 +124,11 @@ def create_server(address, app, assets):
                 body = self._request()
                 if route == "/api/profiles":
                     return self._json(HTTPStatus.OK, app.manage_profile(body))
+                if route == "/api/experiments":
+                    return self._json(HTTPStatus.ACCEPTED, lab.start(body))
+                if route == "/api/experiment-timetable":
+                    saved = lab.save_timetable(body.get("id"), body.get("seed"), body.get("algorithm"), body.get("label"))
+                    return self._json(HTTPStatus.CREATED, saved)
                 if route == "/api/generate":
                     result = app.generate(body)
                     token = uuid4().hex

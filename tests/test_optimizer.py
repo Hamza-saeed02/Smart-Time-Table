@@ -1,18 +1,26 @@
 """Feasibility, repeatability and objective checks for both metaheuristics."""
 
+from collections import Counter
 from dataclasses import replace
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from backend.scheduler.constraints import validate_timetable
 from backend.scheduler.initial_timetable import construct_initial_timetable
-from backend.scheduler.inputs import Assignment, Meeting, TimeWindow, build_inputs, build_inputs_from_profile
+from backend.scheduler.inputs import Assignment, Meeting, TimeWindow, build_inputs, build_inputs_from_profile, load_inputs
 from backend.scheduler.objective import Objective
 from backend.scheduler.optimizer import PreparedSolver, SearchConfig
 from backend.scheduler.schema import DEFAULT_SOFT_WEIGHTS
 from backend.scheduler.search import PlacementSpace
+from tests._legacy_inputs import requires_legacy_inputs
 from tests.test_constraints import OfferingSpec, sample_records
 from tests.test_phase4 import mixed_profile
 from tests.test_profiles import fixture_document
+
+
+def placements(meetings):
+    return {meeting.block_id: (meeting.start_slot_id, meeting.room_code) for meeting in meetings}
 
 
 class OptimizationTests(unittest.TestCase):
@@ -31,8 +39,9 @@ class OptimizationTests(unittest.TestCase):
         self.assertFalse(validate_timetable(inputs, meetings).hard_violations)
         score = Objective(space, {}).assess(space.encode(meetings))
         self.assertEqual({name: value.raw for name, value in score.penalties.items()}, {
-            "gaps": 0, "consecutive_lectures": 4, "teacher_preferences": 1,
-            "spread": 1, "teacher_workload": 2.5, "late_lectures": 1, "room_changes": 4,
+            "gaps": 0, "consecutive_periods": 2, "attendance_days": 0,
+            "student_workload": 275, "preferred_hours": 0, "teacher_preferences": 1,
+            "spread": 1, "teacher_workload": 2.5, "room_changes": 4,
         })
         self.assertEqual((score.preference_teachers_known, score.teaching_teachers), (1, 1))
         self.assertAlmostEqual(score.soft, sum(value.weighted for value in score.penalties.values()))
@@ -87,6 +96,9 @@ class OptimizationTests(unittest.TestCase):
                 self.assertEqual(result.changes.optional_room_changes, 1)
                 self.assertEqual(result.score.optional_room_changes, result.changes.optional_room_changes)
                 self.assertLessEqual(result.score.objective, result.initial_score.objective)
+                self.assertEqual(result.initialization.source, "repaired_reference")
+                self.assertEqual(result.changes.comparison.time_changes, 0)
+                self.assertEqual(result.changes.comparison.room_changes, 1)
 
     def test_empty_domain_and_empty_timetable_have_distinct_results(self):
         dataset = fixture_document("dataset.json")
@@ -121,6 +133,122 @@ class OptimizationTests(unittest.TestCase):
                 self.assertEqual(start, "Mon-08:30")
 
     def test_invalid_search_parameters_are_rejected(self):
-        for settings in ({"population_size": 1}, {"cooling_rate": 1}, {"seed": -1}, {"weights": {"gaps": -2}}):
+        for settings in (
+            {"population_size": 1}, {"cooling_rate": 1}, {"seed": -1}, {"weights": {"gaps": -2}},
+            {"generation_mode": "unknown"}, {"repair": True, "generation_mode": "scratch"},
+            {"iterations": 2, "candidate_budget": 3},
+        ):
             with self.subTest(settings=settings), self.assertRaises(ValueError):
                 SearchConfig(**settings)
+
+    def test_scratch_results_are_independent_of_published_days_times_and_rooms(self):
+        dataset = fixture_document("dataset.json")
+        dataset["rooms"].extend((
+            {**dataset["rooms"][0], "code": "HALL-2"}, {**dataset["rooms"][2], "code": "LAB-Y"},
+        ))
+        inputs = build_inputs_from_profile(dataset, fixture_document("policies.json"))
+        original = (
+            Meeting("O-LEC-A", 1, "Mon-09:00", "HALL-1"),
+            Meeting("O-LAB-A", 1, "Tue-10:40", "LAB-X"),
+            Meeting("O-LEC-B", 1, "Mon-13:00", "HALL-1"),
+        )
+        alternate = (
+            Meeting("O-LEC-A", 1, "Thu-09:00", "HALL-2"),
+            Meeting("O-LAB-A", 1, "Wed-09:00", "LAB-Y"),
+            Meeting("O-LEC-B", 1, "Wed-10:40", "HALL-2"),
+        )
+        self.assertFalse(validate_timetable(inputs, original).hard_violations)
+        self.assertFalse(validate_timetable(inputs, alternate).hard_violations)
+        config = SearchConfig(generation_mode="scratch", candidate_budget=12, population_size=5, seed=23)
+        with patch("backend.scheduler.optimizer.construct_initial_timetable", side_effect=AssertionError("Reference used")):
+            for algorithm in ("ga", "sa"):
+                with self.subTest(algorithm=algorithm):
+                    results = [PreparedSolver(replace(inputs, published=baseline)).solve(algorithm, config)
+                               for baseline in ((), original, alternate)]
+                    for result in results:
+                        self.assertEqual(result.status, "COMPLETE")
+                        self.assertEqual(result.initialization.source, "constructed")
+                        self.assertEqual(result.initialization, results[0].initialization)
+                        self.assertEqual(result.meetings, results[0].meetings)
+                        self.assertEqual(result.score, results[0].score)
+                        self.assertEqual(result.score.objective, result.score.soft)
+                        self.assertEqual(result.progress, results[0].progress)
+                    self.assertIsNone(results[0].changes.comparison)
+                    self.assertEqual(results[1].changes.comparison.compared_meetings, 3)
+                    self.assertNotEqual(results[1].changes.comparison, results[2].changes.comparison)
+
+    def test_scratch_ga_builds_independent_seeds_and_shares_the_first_seed_with_sa(self):
+        inputs = build_inputs_from_profile(fixture_document("dataset.json"), fixture_document("policies.json"))
+        solver = PreparedSolver(inputs)
+        config = SearchConfig(generation_mode="scratch", candidate_budget=7, population_size=4, seed=42)
+        with patch.object(solver.space, "repair", wraps=solver.space.repair) as construct:
+            ga = solver.solve("ga", config)
+        sa = solver.solve("sa", config)
+        self.assertGreaterEqual(construct.call_count, config.population_size)
+        self.assertTrue(all(call.args[0] == (None,) * len(inputs.blocks)
+                            for call in construct.call_args_list[:config.population_size]))
+        self.assertGreater(ga.initialization.distinct_candidates, 1)
+        self.assertEqual(ga.initialization.meetings, sa.initialization.meetings)
+        self.assertEqual(ga.initial_score, sa.initial_score)
+        for result in (ga, sa):
+            self.assertEqual(result.proposals, config.candidate_budget)
+            self.assertFalse(result.validation.hard_violations)
+        self.assertEqual(SearchConfig().budget_for("ga"), SearchConfig().budget_for("sa"))
+        population_only = solver.solve("ga", replace(config, candidate_budget=2))
+        self.assertEqual(population_only.proposals, 2)
+        self.assertEqual(population_only.progress[-1].objective, population_only.score.objective)
+
+    def test_scratch_failure_never_uses_even_a_feasible_published_timetable(self):
+        inputs = build_inputs_from_profile(fixture_document("dataset.json"), fixture_document("policies.json"))
+        inputs = replace(inputs, published=construct_initial_timetable(inputs).meetings)
+        solver = PreparedSolver(inputs)
+        with patch.object(solver.space, "repair", return_value=None), patch(
+            "backend.scheduler.optimizer.construct_initial_timetable", side_effect=AssertionError("Reference used"),
+        ):
+            for algorithm in ("ga", "sa"):
+                with self.subTest(algorithm=algorithm):
+                    failed = solver.solve(algorithm, SearchConfig(generation_mode="scratch"))
+                    self.assertEqual(failed.status, "FAILED")
+                    self.assertEqual(failed.initialization.source, "unavailable")
+                    self.assertFalse(failed.meetings or failed.initialization.meetings)
+                    self.assertIsNone(failed.score)
+                    self.assertIn("NO_FEASIBLE_SCRATCH_SEED", failed.failures[0].reason_codes)
+        self.assertEqual(solver.solve().status, "COMPLETE")
+
+    @requires_legacy_inputs
+    def test_bahria_initialization_and_coverage_in_both_modes(self):
+        data = Path(__file__).resolve().parents[1] / "data"
+        inputs = load_inputs(data / "fall-2026.real.json", data / "scheduling-assumptions.json")
+        solver = PreparedSolver(inputs)
+        original = placements(inputs.published)
+        repaired = placements(solver.initial.meetings)
+        self.assertEqual({key for key in original if original[key] != repaired[key]}, {"O-054/1", "O-080/1"})
+        self.assertEqual(len(inputs.blocks), 132)
+        for mode in ("reference", "scratch"):
+            for algorithm in ("ga", "sa"):
+                with self.subTest(mode=mode, algorithm=algorithm):
+                    result = solver.solve(algorithm, SearchConfig(
+                        generation_mode=mode, candidate_budget=7, population_size=3, seed=42,
+                    ))
+                    self.assertEqual(result.status, "COMPLETE")
+                    self.assertEqual(result.config.generation_mode, mode)
+                    self.assertEqual(Counter(meeting.block_id for meeting in result.meetings),
+                                     Counter({block_id: 1 for block_id in inputs.blocks}))
+                    self.assertEqual(validate_timetable(inputs, result.meetings).hard_violation_count, 0)
+                    self.assertEqual(result.score.objective, result.score.soft)
+                    seeded = placements(result.initialization.meetings)
+                    if mode == "reference":
+                        self.assertEqual(seeded, repaired)
+                        self.assertEqual(result.initialization.source, "repaired_reference")
+                    else:
+                        self.assertEqual(result.initialization.source, "constructed")
+                        self.assertLess(sum(original[key] == value for key, value in seeded.items()), 66)
+                    comparison = result.changes.comparison
+                    final = placements(result.meetings)
+                    self.assertEqual(comparison.changed_meetings, sum(original[key] != final[key] for key in original))
+                    self.assertEqual(comparison.room_changes, sum(original[key][1] != final[key][1] for key in original))
+                    old_times = [inputs.calendar.slots[original[key][0]].time for key in original]
+                    new_times = [inputs.calendar.slots[final[key][0]].time for key in original]
+                    self.assertEqual(comparison.day_changes, sum(a.weekday != b.weekday for a, b in zip(old_times, new_times)))
+                    self.assertEqual(comparison.time_changes, sum(a.start != b.start for a, b in zip(old_times, new_times)))
+        self.assertEqual(placements(inputs.published), original)

@@ -6,6 +6,7 @@ import unittest
 
 from backend.scheduler.constraints import validate_timetable
 from backend.scheduler.inputs import load_inputs
+from tests._legacy_inputs import requires_legacy_inputs
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -23,6 +24,7 @@ def codes(result):
     return {issue.code for issue in result.hard_violations}
 
 
+@requires_legacy_inputs
 class MeetingCoverageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

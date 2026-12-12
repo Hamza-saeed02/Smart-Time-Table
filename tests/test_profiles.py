@@ -20,6 +20,7 @@ from backend.profiles import store as profile_storage
 from backend.scheduler.constraints import ValidationStatus
 from backend.scheduler.curriculum import compare_semester, load_canonical_dataset
 from backend.scheduler.initial_timetable import ConstructionStatus, construct_initial_timetable
+from tests._legacy_inputs import HAS_LEGACY_INPUTS, requires_legacy_inputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +43,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.addCleanup(self._temporary.cleanup)
         self.root = Path(self._temporary.name) / "profiles"
         self.store = ProfileStore(self.root)
-        self.store.initialize()
+        self.store.initialize(seed_default=HAS_LEGACY_INPUTS)
 
     def _import_university_b(self):
         return self.store.import_profile(
@@ -71,6 +72,7 @@ class ProfileStoreTests(unittest.TestCase):
         room["capacity"] = new_capacity
         return self.store.save_correction(BAHRIA, dataset=dataset, note=f"F2 capacity: {new_capacity}")
 
+    @requires_legacy_inputs
     def test_first_launch_materializes_default_bahria_without_any_prompt(self):
         profiles = self.store.list_profiles()
         self.assertEqual([profile.profile_id for profile in profiles], ["bahria-university/fall-2026"])
@@ -78,11 +80,14 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual(self.store.active_profile_id(), "bahria-university/fall-2026")
 
         loaded = self.store.load("bahria-university/fall-2026")
+        stats = self.store.statistics("bahria-university/fall-2026")
+        self.assertEqual((stats["teacher_labels"], stats["teachers"]), (46, 38))
         self.assertEqual(loaded.institution["name"], "Bahria University")
         self.assertEqual(loaded.term["label"], "Fall 2026")
         self.assertEqual(loaded.programmes, ("BSCS",))
         self.assertEqual(loaded.curriculum_versions, ("BSCS-OFFICIAL-2026",))
 
+    @requires_legacy_inputs
     def test_saved_profile_round_trip_keeps_the_132_meeting_result(self):
         before = self.store.load("bahria-university/fall-2026")
         first = run_profile(before)
@@ -107,6 +112,7 @@ class ProfileStoreTests(unittest.TestCase):
         )
         self.assertEqual(Counter(meeting.block_id for meeting in second.meetings), expected)
 
+    @requires_legacy_inputs
     def test_normal_run_needs_only_programme_semester_and_section(self):
         loaded, group = self.store.select_active("BSCS", 5, "SEC-059")
         self.assertEqual(group["id"], "SEC-059")
@@ -126,6 +132,7 @@ class ProfileStoreTests(unittest.TestCase):
         )
         self.assertEqual(loaded.profile_id, "bahria-university/fall-2026")
 
+    @requires_legacy_inputs
     def test_selection_state_survives_reopening_the_application(self):
         self.store.select("bahria-university/fall-2026", "BSCS", 5, "SEC-059")
         reopened = ProfileStore(self.root)
@@ -133,10 +140,12 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual(reopened.active_profile_id(), "bahria-university/fall-2026")
         self.assertEqual(reopened.last_selection()["section_id"], "SEC-059")
 
+    @requires_legacy_inputs
     def test_select_rejects_a_section_from_another_semester(self):
         with self.assertRaises(ProfileError):
             self.store.select("bahria-university/fall-2026", "BSCS", 6, "SEC-059")
 
+    @requires_legacy_inputs
     def test_corrections_create_a_revision_with_an_audit_note(self):
         loaded = self.store.load("bahria-university/fall-2026")
         before = loaded.revision
@@ -152,6 +161,53 @@ class ProfileStoreTests(unittest.TestCase):
         notes = [entry["note"] for entry in reloaded.import_record["revisions"]]
         self.assertIn("Confirmed room capacity after facilities review.", notes)
 
+    def test_manual_teacher_and_period_become_validated_revisions(self):
+        self._import_university_b()
+        before = self.store.load(UNIVERSITY_B)
+        teacher = self.store.add_teacher(UNIVERSITY_B, teacher_id="T900", label="Dr. Manual", note="Add lecturer")
+        self.assertEqual(teacher.revision, before.revision + 1)
+        period = self.store.add_period(
+            UNIVERSITY_B, period_id="Fri-09:00", weekday="Fri", start="09:00", end="10:30", note="Add Friday period",
+        )
+        self.assertEqual(period.revision, before.revision + 2)
+        reloaded = self.store.load(UNIVERSITY_B)
+        self.assertIn("T900", {row["id"] for row in reloaded.dataset["teachers"]})
+        calendar = reloaded.dataset["calendar"]
+        self.assertIn("Fri-09:00", {row["id"] for row in calendar["periods"]})
+        self.assertIn("Fri-09:00", calendar["teaching_period_ids"])
+        self.assertIn("Fri-09:00", reloaded.scheduling_inputs().calendar.slots)
+
+    def test_manual_additions_reject_invalid_or_duplicate_entries(self):
+        self._import_university_b()
+        with self.assertRaises(ProfileError):
+            self.store.add_period(UNIVERSITY_B, period_id="Mon-09:30", weekday="Mon",
+                                  start="09:30", end="11:00", note="Overlaps the first Monday period")
+        with self.assertRaises(ProfileError):
+            self.store.add_period(UNIVERSITY_B, period_id="Fri-09:00", weekday="Fri",
+                                  start="09:00", end="11:00", note="Wrong period length")
+        self.store.add_teacher(UNIVERSITY_B, teacher_id="T901", label="First", note="Add")
+        with self.assertRaises(ProfileError):
+            self.store.add_teacher(UNIVERSITY_B, teacher_id="T901", label="Second", note="Duplicate")
+        with self.assertRaises(ProfileError):
+            self.store.add_teacher(UNIVERSITY_B, teacher_id="T902", label="Third", note="")
+
+    def test_statistics_summarise_the_profile(self):
+        self._import_university_b()
+        loaded = self.store.load(UNIVERSITY_B)
+        stats = self.store.statistics(UNIVERSITY_B)
+        dataset = loaded.dataset
+        self.assertEqual(stats["revision"], loaded.revision)
+        self.assertEqual(stats["teacher_labels"], len(dataset["teachers"]))
+        self.assertLessEqual(stats["teachers"], stats["teacher_labels"])
+        self.assertEqual(stats["periods"], len(dataset["calendar"]["periods"]))
+        self.assertEqual(stats["teaching_periods"], len(dataset["calendar"]["teaching_period_ids"]))
+        expected = sum(len(row["sessions"]) for row in dataset["offerings"]
+                       if row.get("sessions") and not row.get("unresolved_reason"))
+        self.assertEqual(stats["sessions"], expected)
+        self.assertEqual(stats["sections"], len(dataset["groups"]))
+        self.assertEqual(stats["electives"], sum(1 for row in dataset["offerings"] if row.get("elective")))
+
+    @requires_legacy_inputs
     def test_interrupted_save_leaves_the_active_revision_and_ignores_unpublished_bundles(self):
         original = self.store.load(BAHRIA)
         pointer = original.directory / "profile.json"
@@ -182,6 +238,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual(reopened.recover(BAHRIA).revision, 3)
         self.assertEqual(reopened.load(BAHRIA).dataset, original.dataset)
 
+    @requires_legacy_inputs
     def test_the_entire_staged_bundle_is_validated_before_publication(self):
         original = self.store.load(BAHRIA)
         atomic_write = profile_storage._atomic_write
@@ -196,6 +253,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual(reloaded.profile, original.profile)
         self.assertEqual(reloaded.import_record, original.import_record)
 
+    @requires_legacy_inputs
     def test_recovery_restores_the_latest_valid_snapshot_and_preserves_its_audit(self):
         self._correct_capacity(46)
         revision_two = self.store.load(BAHRIA)
@@ -222,6 +280,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual(ProfileStore(self.root).recover(BAHRIA).revision, 5)
         self.assertEqual(reopened.load(BAHRIA).scheduling_inputs().rooms["F2"].capacity, 45)
 
+    @requires_legacy_inputs
     def test_concurrent_corrections_keep_each_revised_document_and_audit_note(self):
         original = self.store.load(BAHRIA)
         policies = {**original.policies, "preferred_rooms": ["B2"]}
@@ -239,11 +298,13 @@ class ProfileStoreTests(unittest.TestCase):
             "F2 capacity: 46", "B2 preference",
         })
 
+    @requires_legacy_inputs
     def test_active_default_profile_cannot_be_deleted(self):
         with self.assertRaises(ProtectedProfileError):
             self.store.delete("bahria-university/fall-2026")
         self.assertEqual(len(self.store.list_profiles()), 1)
 
+    @requires_legacy_inputs
     def test_second_institution_switches_without_bahria_leakage(self):
         self._import_university_b()
         self.assertEqual(len(self.store.list_profiles()), 2)
@@ -314,6 +375,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual((first_lecture.start_slot_id, first_lecture.room_code), ("Tue-09:00", "HALL-1"))
         self.assertEqual(meetings["O-LEC-B"].start_slot_id, "Mon-13:00")  # Group with the EVENING tag.
 
+    @requires_legacy_inputs
     def test_non_default_profile_can_be_deleted_and_active_moves_to_default(self):
         self._import_university_b()
         self.store.activate("university-b/spring-2027")
@@ -321,6 +383,7 @@ class ProfileStoreTests(unittest.TestCase):
         self.assertEqual([profile.profile_id for profile in self.store.list_profiles()], ["bahria-university/fall-2026"])
         self.assertEqual(self.store.active_profile_id(), "bahria-university/fall-2026")
 
+    @requires_legacy_inputs
     def test_checksum_mismatch_is_refused_with_a_repair_message(self):
         directory = self.store._profile_directory("bahria-university/fall-2026")
         dataset_path = directory / "dataset.json"
@@ -329,12 +392,14 @@ class ProfileStoreTests(unittest.TestCase):
             self.store.load("bahria-university/fall-2026")
         self.assertIn("repair", str(raised.exception).lower())
 
+    @requires_legacy_inputs
     def test_corrupt_json_is_refused(self):
         directory = self.store._profile_directory("bahria-university/fall-2026")
         (directory / "dataset.json").write_text("{not json", encoding="utf-8")
         with self.assertRaises(ProfileCorruptError):
             self.store.load("bahria-university/fall-2026")
 
+    @requires_legacy_inputs
     def test_seed_is_idempotent(self):
         before = self.store.list_profiles()
         self.store.seed_default_bahria()
@@ -406,6 +471,7 @@ class ProfileStoreTests(unittest.TestCase):
             self.store.save_correction(UNIVERSITY_B, dataset=dataset, note="Invalid time")
         self.assertEqual(self.store.load(UNIVERSITY_B).revision, 1)
 
+    @requires_legacy_inputs
     def test_older_flat_profile_is_read_and_archived_without_changing_its_original_files(self):
         loaded = self.store.load(BAHRIA)
         dataset = deepcopy(loaded.dataset)
@@ -437,6 +503,7 @@ class ProfileStoreTests(unittest.TestCase):
         with self.assertRaises(ProfileError):
             self.store.load("missing-university/fall-2026")
 
+    @requires_legacy_inputs
     def test_set_default_moves_the_protection_to_the_new_profile(self):
         self._import_university_b()
         self.store.set_default("university-b/spring-2027")

@@ -9,6 +9,7 @@ from backend.adapters.bahria import legacy_to_canonical
 from backend.scheduler.curriculum import load_canonical_dataset, roadmap_from_document
 from backend.scheduler.inputs import build_inputs_from_profile
 from backend.scheduler.schema import SchemaError, validate_canonical_dataset, validate_policies
+from tests._legacy_inputs import HAS_LEGACY_INPUTS, requires_legacy_inputs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,16 +24,18 @@ def fixture_document(name):
 class CanonicalSchemaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bahria = legacy_to_canonical(
-            json.loads((DATA / "fall-2026.real.json").read_text(encoding="utf-8")),
-            json.loads((DATA / "scheduling-assumptions.json").read_text(encoding="utf-8")),
-        )
+        if HAS_LEGACY_INPUTS:
+            cls.bahria = legacy_to_canonical(
+                json.loads((DATA / "fall-2026.real.json").read_text(encoding="utf-8")),
+                json.loads((DATA / "scheduling-assumptions.json").read_text(encoding="utf-8")),
+            )
         cls.university_b = {
             "dataset": fixture_document("dataset.json"),
             "policies": fixture_document("policies.json"),
             "curriculum": fixture_document("curriculum.json"),
         }
 
+    @requires_legacy_inputs
     def test_bahria_adapter_output_satisfies_the_canonical_schema(self):
         validate_canonical_dataset(self.bahria["dataset"])
         validate_policies(self.bahria["policies"])
@@ -42,6 +45,7 @@ class CanonicalSchemaTests(unittest.TestCase):
         validate_policies(self.university_b["policies"])
         roadmap_from_document(self.university_b["curriculum"])
 
+    @requires_legacy_inputs
     def test_provenance_and_verification_are_independent(self):
         # A workbook observation and an assumed group size both lack explicit
         # verification in the legacy sources. Their origins remain distinct.
@@ -55,6 +59,7 @@ class CanonicalSchemaTests(unittest.TestCase):
         self.assertEqual(synthetic_room["provenance"], "SYNTHETIC")
         self.assertEqual(synthetic_room["verification"], "VERIFIED")
 
+    @requires_legacy_inputs
     def test_legacy_verification_requires_an_explicit_state_or_confirmation(self):
         legacy = json.loads((DATA / "fall-2026.real.json").read_text(encoding="utf-8"))
         settings = json.loads((DATA / "scheduling-assumptions.json").read_text(encoding="utf-8"))
@@ -79,6 +84,7 @@ class CanonicalSchemaTests(unittest.TestCase):
         self.assertEqual(room["capacity_verification"], "UNKNOWN")
         self.assertEqual(converted["policies"]["verification"], "VERIFIED")
 
+    @requires_legacy_inputs
     def test_only_the_legacy_adapter_interprets_allied_only(self):
         dataset = deepcopy(self.university_b["dataset"])
         period = dataset["calendar"]["periods"][0]

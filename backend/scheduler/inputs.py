@@ -9,11 +9,15 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
+from functools import cached_property
 import json
 from pathlib import Path
 from types import MappingProxyType
 
-from .schema import offering_members, session_length
+from .schema import (
+    ROOM_SLOT_STATUSES, StudentConveniencePolicy, clock_minutes, legacy_staff_matrix, offering_members, session_length,
+    student_convenience_policy,
+)
 
 VERIFIED = "VERIFIED"
 UNVERIFIED = "UNVERIFIED"
@@ -105,6 +109,8 @@ class Availability:
     unavailable_windows: tuple[TimeWindow, ...] = ()
     provenance: str | None = None
     verification: str | None = None
+    authorized_windows: tuple[TimeWindow, ...] = ()
+    all_permitted_slots: bool = False
 
     @property
     def is_verified(self) -> bool:
@@ -125,6 +131,12 @@ class Room:
     def __post_init__(self):
         if not self.kinds:
             object.__setattr__(self, "kinds", frozenset({self.kind}))
+
+
+@dataclass(frozen=True)
+class RoomSlotStatus:
+    status: str
+    source_cells: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -199,13 +211,46 @@ class Assignment:
     """The resolved time, teacher and room of a meeting, also used for a full lock."""
 
     time: TimeWindow
-    teacher_label_id: str
+    teacher_label_id: str | None
     room_code: str
     teacher_label_ids: tuple[str, ...] = ()
 
     def __post_init__(self):
-        if not self.teacher_label_ids:
+        if not self.teacher_label_ids and self.teacher_label_id is not None:
             object.__setattr__(self, "teacher_label_ids", (self.teacher_label_id,))
+
+
+def assignment_resources(assignment, group_ids, resource_ids):
+    return (
+        *(("TEACHER", teacher) for teacher in assignment.teacher_label_ids),
+        *(("SECTION", group) for group in group_ids),
+        ("ROOM", assignment.room_code),
+        *(("RESOURCE", resource) for resource in resource_ids),
+    )
+
+
+@dataclass(frozen=True)
+class PublishedBooking:
+    block_id: str
+    programme_ids: tuple[str, ...]
+    group_ids: tuple[str, ...]
+    resource_ids: tuple[str, ...]
+    assignment: Assignment
+    verification: str
+    source_cell: str | None
+    room_only: bool = False
+
+
+@dataclass(frozen=True)
+class ProgrammeCoverage:
+    programme: str
+    required: int
+    included: int
+    fixed: int
+    unresolved_offerings: int
+    sheet_parsed: bool | None
+    fixed_room_only: int = 0
+    unlinked_room_bookings: int = 0
 
 
 @dataclass(frozen=True)
@@ -227,6 +272,21 @@ class SchedulingInputs:
     resources: Mapping[str, str] = field(default_factory=dict)
     teacher_preferences: Mapping[str, frozenset[str] | None] = field(default_factory=dict)
     soft_weights: Mapping[str, float] = field(default_factory=dict)
+    student_convenience: StudentConveniencePolicy = field(default_factory=StudentConveniencePolicy)
+    room_slot_availability: Mapping[str, Mapping[str, RoomSlotStatus]] | None = None
+    room_matrix_closures: Mapping[tuple[str, str], tuple[tuple[TimeWindow, str | None], ...]] = field(default_factory=dict)
+    legacy_staff_occupancy: bool = False
+    published_bookings: tuple[PublishedBooking, ...] = ()
+    fixed_bookings: tuple[PublishedBooking, ...] = ()
+    programme_coverage: tuple[ProgrammeCoverage, ...] = ()
+
+    @cached_property
+    def fixed_occupancy(self):
+        reservations = {}
+        for booking in self.fixed_bookings:
+            for kind, ident in assignment_resources(booking.assignment, booking.group_ids, booking.resource_ids):
+                reservations.setdefault((kind, ident, booking.assignment.time.weekday), []).append(booking)
+        return {key: tuple(bookings) for key, bookings in reservations.items()}
 
     @property
     def room_type_by_kind(self) -> Mapping[str, str]:
@@ -255,18 +315,37 @@ def _index(records, field):
     return indexed
 
 
-def _minute(clock):
-    try:
-        hour, minute = map(int, clock.split(":"))
-    except (AttributeError, ValueError) as error:
-        raise ValueError(f"Invalid calendar time: {clock!r}") from error
-    if not (0 <= hour <= 24 and 0 <= minute < 60 and (hour < 24 or minute == 0)):
-        raise ValueError(f"Invalid calendar time: {clock!r}")
-    return hour * 60 + minute
-
-
 def _window(record):
-    return TimeWindow(record["weekday"], _minute(record["start"]), _minute(record["end"]))
+    return TimeWindow(record["weekday"], clock_minutes(record["start"]), clock_minutes(record["end"]))
+
+
+def covered_by_windows(time, windows):
+    """Test continuous coverage by a time-ordered union of windows."""
+    covered_until = time.start
+    for window in windows:
+        if window.weekday != time.weekday or window.end <= covered_until:
+            continue
+        if window.start > covered_until:
+            return False
+        covered_until = window.end
+        if covered_until >= time.end:
+            return True
+    return False
+
+
+def room_period_status(inputs, room_code, slot):
+    """Return effective room availability independently of timetable occupancy."""
+    availability = inputs.rooms[room_code].availability
+    evidence = (inputs.room_slot_availability or {}).get(room_code, {}).get(slot.id)
+    authorized = availability.authorized_windows
+    if (slot.id in availability.unavailable_slot_ids
+            or any(slot.time.overlaps(window) for window in availability.unavailable_windows)
+            or (authorized and not covered_by_windows(slot.time, authorized))
+            or (evidence is not None and evidence.status == "UNAVAILABLE")):
+        return "UNAVAILABLE"
+    if authorized or availability.all_permitted_slots or (evidence is not None and evidence.status == "AVAILABLE"):
+        return "AVAILABLE"
+    return "UNKNOWN"
 
 
 def _canonical_verification(record, default=UNKNOWN):
@@ -342,33 +421,40 @@ def _closures(records, week_of):
     dated = False
     for row in records:
         room = row.get("room_code")
+        hard = row.get("hard", True) and (room is None or _canonical_verification(row) == VERIFIED)
         if room is not None:
             room_closures.setdefault(room, [])
         if "date" in row:
             day = date.fromisoformat(row["date"])
             weekday = WEEKDAYS[day.weekday()]
-            window = TimeWindow(weekday, _minute(row.get("start", "00:00")), _minute(row.get("end", "24:00")))
-            dated |= row.get("hard", True)
+            window = TimeWindow(weekday, clock_minutes(row.get("start", "00:00")), clock_minutes(row.get("end", "24:00")))
+            dated |= hard
             if week_of is None or not 0 <= (day - week_of).days < 7:
                 continue
         else:
             window = _window(row)
-        if row.get("hard", True):
+        if hard:
             (closures if room is None else room_closures[room]).append(window)
     return closures, room_closures, dated
 
 
-def _availability(record):
+def _availability(record, *, room=False):
     if record is None:
         return Availability()
     default = record.get("default")
     if default not in {None, "ALL_PERMITTED_SLOTS"}:
         raise ValueError(f"Unknown availability default: {default!r}")
+    verification = _canonical_verification(record)
+    if room and verification != VERIFIED:
+        return Availability(provenance=record.get("provenance"), verification=verification)
     return Availability(
         frozenset(record.get("unavailable_period_ids") or ()),
         tuple(_window(row) for row in record.get("unavailable_windows") or ()),
         record.get("provenance"),
-        _canonical_verification(record),
+        verification,
+        authorized_windows=tuple(sorted((_window(row) for row in record.get("authorized_windows", ())),
+                                        key=lambda window: window.start)) if room else (),
+        all_permitted_slots=room and default == "ALL_PERMITTED_SLOTS",
     )
 
 
@@ -430,10 +516,47 @@ def _rooms(records):
             room_types[0], kind_confirmed,
             _counts(record.get("capacity"), code),
             record.get("capacity_provenance"),
-            _availability(record.get("availability")),
+            _availability(record.get("availability"), room=True),
             frozenset(room_types), kind_verification, capacity_verification,
         )
     return rooms
+
+
+def _room_slot_availability(matrix, calendar, rooms):
+    """Compile only verified availability evidence; retain exact closure boundaries."""
+    if matrix is None:
+        return None, {}
+    compiled = {}
+    closures = {}
+    source_verification = _canonical_verification(matrix.get("source"))
+    for code, observations in matrix["rooms"].items():
+        if code not in rooms:
+            raise ValueError(f"Room availability matrix references an unknown room {code!r}")
+        by_day = {day: [] for day in WEEKDAYS}
+        for row in observations:
+            time = _window(row)
+            if row["status"] not in ROOM_SLOT_STATUSES:
+                raise ValueError(f"Unknown matrix availability status for {code}: {row['status']!r}")
+            if _canonical_verification(row, source_verification) == VERIFIED and row["status"] != "UNKNOWN":
+                by_day[time.weekday].append((time, row["status"], row.get("source_cell")))
+        for day, entries in by_day.items():
+            entries.sort(key=lambda entry: entry[0].start)
+            denied = tuple((time, cell) for time, status, cell in entries if status == "UNAVAILABLE")
+            if denied:
+                closures[code, day] = denied
+        slots = {}
+        for slot in calendar.slots.values():
+            time = slot.time
+            hits = [entry for entry in by_day[time.weekday] if time.overlaps(entry[0])]
+            denied = [entry for entry in hits if entry[1] == "UNAVAILABLE"]
+            if denied:
+                slots[slot.id] = RoomSlotStatus("UNAVAILABLE", tuple(cell for _, _, cell in denied if cell))
+                continue
+            if covered_by_windows(time, (boundary for boundary, status, _ in hits if status == "AVAILABLE")):
+                slots[slot.id] = RoomSlotStatus("AVAILABLE", tuple(cell for _, _, cell in hits if cell))
+        # An unlisted room or period remains unknown instead of becoming a closure.
+        compiled[code] = MappingProxyType(slots)
+    return MappingProxyType(compiled), MappingProxyType(closures)
 
 
 def _published(baseline, offerings, calendar):
@@ -442,11 +565,11 @@ def _published(baseline, offerings, calendar):
     for row in baseline:
         offering = offerings[row["offering_id"]]
         index = row["session_index"]
-        start = _minute(row["start"])
+        start = clock_minutes(row["start"])
         slot = calendar.slots_by_start.get((row["weekday"], start))
         if slot is None or row.get("period_id") not in (None, slot.id):
             raise ValueError(f"Baseline session {offering.id}/{index} does not name a calendar start")
-        end = _minute(row["end"]) if row.get("end") is not None else None
+        end = clock_minutes(row["end"]) if row.get("end") is not None else None
         if end is not None and end <= start:
             raise ValueError(f"Baseline session {offering.id}/{index} must end after it starts")
         meeting = Meeting(
@@ -551,12 +674,44 @@ def build_inputs_from_profile(
             block_id = f"{offering.id}/{index}"
             blocks[block_id] = MeetingBlock(offering, index, periods, source_cells.get(block_id), duration)
 
-    for meeting in published:
+    programmes = {row["id"]: row.get("programme_id") for row in dataset["groups"]}
+    source_matches = {(row["booking"]["offering_id"], row["booking"]["session_index"]): row
+                      for row in dataset.get("staff_workbook_import", {}).get("confirmed_published_bookings", ())}
+    published_bookings = []
+    for meeting, row in zip(published, dataset.get("baseline", ())):
         block = blocks.get(meeting.block_id)
         if block is None:
             raise ValueError(f"Baseline session {meeting.block_id} is not in the contact plan")
-        if meeting.end_minute is None and not calendar.block_span(calendar.slots[meeting.start_slot_id], block):
-            raise ValueError(f"Cannot determine the baseline end of {meeting.block_id}")
+        start = calendar.slots[meeting.start_slot_id]
+        end = meeting.end_minute
+        if end is None:
+            span = calendar.block_span(start, block)
+            if not span:
+                raise ValueError(f"Cannot determine the baseline end of {meeting.block_id}")
+            end = span[-1].time.end
+        offering = block.offering
+        verification = row.get("occupancy_verification")
+        if verification is None:
+            verification = _canonical_verification(row)
+            stored = source_matches.get((meeting.offering_id, meeting.block_index))
+            if stored == dict(booking=row, group_ids=list(offering.group_ids), teacher_ids=list(offering.teacher_ids),
+                              resource_ids=list(offering.resource_ids)):
+                verification = VERIFIED
+        published_bookings.append(PublishedBooking(
+            block.id, tuple(dict.fromkeys(programmes[g] for g in offering.group_ids if programmes[g])),
+            offering.group_ids, offering.resource_ids,
+            Assignment(TimeWindow(start.time.weekday, start.time.start, end), offering.teacher_label_id,
+                       meeting.room_code, offering.teacher_ids),
+            verification, row.get("source_cell"),
+        ))
+    room_bookings = tuple(PublishedBooking(
+        f"published:{row['id']}", (row["programme_id"],), (), (),
+        Assignment(_window(row), None, row["room_code"]),
+        _canonical_verification(row), row.get("source_cell"), room_only=True,
+    ) for row in dataset.get("published_room_bookings", ()))
+    modelled_programmes = {programmes[g] for block in blocks.values() for g in block.offering.group_ids}
+    fixed_rooms = tuple(booking for booking in room_bookings if booking.verification == VERIFIED
+                        and modelled_programmes.isdisjoint(booking.programme_ids))
 
     substitutions = {}
     for offering_id, replacement in (approved_substitutions or {}).items():
@@ -576,6 +731,10 @@ def build_inputs_from_profile(
     if pinned.keys() - blocks.keys():
         raise ValueError("Locks must reference required meeting blocks")
     quality = dataset.get("quality") or {}
+    legacy_occupancy = legacy_staff_matrix(dataset)
+    room_slots, matrix_closures = _room_slot_availability(
+        None if legacy_occupancy else dataset.get("room_availability_matrix"), calendar, rooms,
+    )
     return SchedulingInputs(
         calendar, MappingProxyType(rooms), MappingProxyType(groups), MappingProxyType(teachers),
         MappingProxyType(blocks), MappingProxyType(unresolved_projects), MappingProxyType(allowed_by_kind),
@@ -585,6 +744,10 @@ def build_inputs_from_profile(
         tuple(policies.get("preferred_rooms", ())),
         MappingProxyType(resources), MappingProxyType(preferences),
         MappingProxyType(dict(policies.get("soft_weights", {}))),
+        student_convenience=student_convenience_policy(policies),
+        room_slot_availability=room_slots, room_matrix_closures=matrix_closures,
+        legacy_staff_occupancy=legacy_occupancy, published_bookings=(*published_bookings, *room_bookings),
+        fixed_bookings=fixed_rooms,
     )
 
 

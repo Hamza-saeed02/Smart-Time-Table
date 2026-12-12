@@ -19,6 +19,9 @@ from .inputs import (
     SchedulingInputs,
     TimeWindow,
     VERIFIED,
+    assignment_resources,
+    covered_by_windows,
+    room_period_status,
 )
 
 
@@ -153,6 +156,21 @@ def _unavailability(inputs, block, time, availability: Availability, code, resou
     return None
 
 
+def _fixed_booking_conflicts(inputs, block, assignment):
+    time = assignment.time
+    offering = block.offering
+    for kind, ident in assignment_resources(assignment, offering.group_ids, offering.resource_ids):
+        overlapping = [booking for booking in inputs.fixed_occupancy.get((kind, ident, time.weekday), ())
+                       if time.overlaps(booking.assignment.time)]
+        if overlapping:
+            yield _block_finding(
+                f"EXTERNAL_{kind}_BOOKING", f"The meeting overlaps a fixed external {kind.lower()} booking.",
+                block, ident, external_block_ids=tuple(row.block_id for row in overlapping),
+                booking_cells=tuple(row.source_cell for row in overlapping if row.source_cell),
+                programmes=tuple(sorted({programme for row in overlapping for programme in row.programme_ids})),
+            )
+
+
 def check_placement(
     inputs: SchedulingInputs, block: MeetingBlock, meeting: Meeting,
 ) -> tuple[CheckedMeeting | None, tuple[Finding, ...]]:
@@ -208,6 +226,13 @@ def check_placement(
         return None, (*findings, timing_issue)
 
     time, occupied_slot_ids = coverage
+    policy = inputs.student_convenience
+    if policy.enforce_time_window and policy.outside_window_minutes(time.start, time.end):
+        findings.append(_block_finding(
+            "STUDENT_TIME_WINDOW", "The meeting is outside the institution's required student teaching hours.",
+            block, start_minute=time.start, end_minute=time.end,
+            earliest_start_minute=policy.earliest_start, latest_finish_minute=policy.latest_finish,
+        ))
     for teacher_id in teachers:
         issue = _unavailability(inputs, block, time, inputs.teachers[teacher_id], "TEACHER_UNAVAILABLE", teacher_id)
         if issue is not None:
@@ -216,7 +241,29 @@ def check_placement(
         issue = _unavailability(inputs, block, time, room.availability, "ROOM_UNAVAILABLE", meeting.room_code)
         if issue is not None:
             findings.append(issue)
+        authorized = room.availability.authorized_windows
+        if authorized and not covered_by_windows(time, authorized):
+            findings.append(_block_finding(
+                "ROOM_OUTSIDE_AUTHORIZED_WINDOW", "The meeting does not fit within the room's authorized scheduling windows.",
+                block, meeting.room_code,
+            ))
+        if inputs.room_slot_availability is not None:
+            statuses = inputs.room_slot_availability.get(meeting.room_code, {})
+            denied = tuple(slot_id for slot_id in occupied_slot_ids
+                           if slot_id in statuses and statuses[slot_id].status == "UNAVAILABLE")
+            windows = [(window, cell) for window, cell in inputs.room_matrix_closures.get((meeting.room_code, time.weekday), ())
+                       if time.overlaps(window)]
+            if denied or windows:
+                cells = [cell for slot_id in denied for cell in statuses[slot_id].source_cells]
+                cells.extend(cell for _, cell in windows if cell)
+                findings.append(_block_finding(
+                    "ROOM_SLOT_UNAVAILABLE", "The meeting overlaps a confirmed room availability restriction.",
+                    block, meeting.room_code, slot_ids=denied,
+                    availability_cells=tuple(dict.fromkeys(cells)),
+                ))
     assignment = Assignment(time, teacher, meeting.room_code, teachers)
+    if inputs.fixed_bookings:
+        findings.extend(_fixed_booking_conflicts(inputs, block, assignment))
     lock = inputs.locks.get(block.id)
     if lock is not None and assignment != lock:
         findings.append(_block_finding("LOCKED_MEETING_CHANGED", "The placement differs from its required lock.", block))
@@ -226,13 +273,8 @@ def check_placement(
 def occupied_resource_keys(placement: CheckedMeeting):
     """The shared occupancy representation used by validation and every search."""
     offering = placement.block.offering
-    resources = (
-        *(("TEACHER_CLASH", teacher) for teacher in placement.assignment.teacher_label_ids),
-        *(("SECTION_CLASH", group) for group in offering.group_ids),
-        ("ROOM_CLASH", placement.assignment.room_code),
-        *(("RESOURCE_CLASH", resource) for resource in offering.resource_ids),
-    )
-    return ((code, resource, slot) for slot in placement.occupied_slot_ids for code, resource in resources)
+    resources = assignment_resources(placement.assignment, offering.group_ids, offering.resource_ids)
+    return ((f"{kind}_CLASH", resource, slot) for slot in placement.occupied_slot_ids for kind, resource in resources)
 
 
 def _clashes(inputs, placements):
@@ -280,11 +322,30 @@ def _input_warnings(inputs, room_codes):
         yield Finding("DATED_CLOSURES_NOT_APPLIED", "Choose a week to apply date-specific holidays and room closures.")
     if inputs.experimental:
         yield Finding("SYNTHETIC_INPUTS", "Synthetic inputs are configured for experiments only.")
+    if inputs.legacy_staff_occupancy:
+        yield Finding("LEGACY_OCCUPANCY_EVIDENCE", "The previous staff import stored booking counts as room availability. "
+                      "Those counts are excluded from room rules; reimport the workbook for the occupancy audit.")
+    for programme in inputs.programme_coverage:
+        missing = programme.required - programme.included - programme.fixed
+        if not programme.required or programme.sheet_parsed is False or (not programme.included and programme.unresolved_offerings):
+            yield Finding("PROGRAMME_DATA_INCOMPLETE", f"Scheduling data for {programme.programme} is missing or incomplete. "
+                          "Only the recorded timed requirements or confirmed bookings can be checked.",
+                          resource_id=programme.programme)
+        if missing:
+            yield Finding("EXTERNAL_BOOKINGS_UNCONFIRMED", f"{programme.programme} has {missing} out-of-scope meeting(s) "
+                          "without confirmed published placements. Those resources have not been reserved.",
+                          resource_id=programme.programme, details={"unconfirmed_bookings": missing})
+        if programme.unlinked_room_bookings:
+            yield Finding("UNLINKED_PUBLISHED_BOOKINGS", f"{programme.programme} has {programme.unlinked_room_bookings} "
+                          "published room booking(s) without linked requirements or confirmed holds for this scope.",
+                          resource_id=programme.programme)
     for offering in inputs.unresolved_projects.values():
-        yield Finding(
-            "PROJECT_REQUIREMENTS_UNRESOLVED", "The project remains outside the required meeting list.",
-            resource_id=offering.id, details={"course_code": offering.course_code},
-        )
+        if offering.kind == "PROJECT":
+            yield Finding("PROJECT_REQUIREMENTS_UNRESOLVED", "The project remains outside the required meeting list.",
+                          resource_id=offering.id, details={"course_code": offering.course_code})
+        else:
+            yield Finding("CONTACT_PLAN_UNRESOLVED", "The offering has no confirmed schedulable contact plan.",
+                          resource_id=offering.id, details={"course_code": offering.course_code})
 
     teachers = {teacher for block in inputs.blocks.values() for teacher in inputs.teachers_for(block.offering)}
     for teacher in sorted(teachers):
@@ -330,8 +391,29 @@ def _input_warnings(inputs, room_codes):
                 "CAPACITY_ASSUMED", "The configured room capacity is unverified.", resource_id=code,
                 details={"capacity": room.capacity, "provenance": room.capacity_provenance},
             )
-        if not room.availability.is_verified:
-            yield Finding("ROOM_AVAILABILITY_UNVERIFIED", "Room availability is unverified.", resource_id=code)
+
+
+def _room_coverage_warnings(inputs, placements):
+    affected = []
+    rooms = set()
+    unknown_periods = 0
+    for placement in placements:
+        room = placement.assignment.room_code
+        if room not in inputs.rooms:
+            continue
+        missing = sum(room_period_status(inputs, room, inputs.calendar.slots[slot_id]) == "UNKNOWN"
+                      for slot_id in placement.occupied_slot_ids)
+        if missing:
+            affected.append(placement.block.id)
+            rooms.add(room)
+            unknown_periods += missing
+    if affected:
+        yield Finding(
+            "ROOM_AVAILABILITY_UNKNOWN",
+            f"Room availability is unknown for {unknown_periods} occupied room periods across {len(affected)} meetings; "
+            "unknown availability does not restrict scheduling.",
+            tuple(affected), details={"unknown_room_periods": unknown_periods, "room_codes": tuple(sorted(rooms))},
+        )
 
 
 def validate_timetable(inputs: SchedulingInputs, meetings: Iterable[Meeting]) -> ValidationResult:
@@ -347,11 +429,12 @@ def validate_timetable(inputs: SchedulingInputs, meetings: Iterable[Meeting]) ->
     rooms_used = set()
     extra_diagnostics = 0
     for meeting in meetings:
-        project = inputs.unresolved_projects.get(meeting.offering_id)
-        if project is not None:
+        unresolved = inputs.unresolved_projects.get(meeting.offering_id)
+        if unresolved is not None:
+            code = "UNRESOLVED_PROJECT" if unresolved.kind == "PROJECT" else "UNRESOLVED_CONTACT_PLAN"
             hard.append(Finding(
-                "UNRESOLVED_PROJECT", "This project has no confirmed scheduling requirements.",
-                (meeting.block_id,), resource_id=project.id, details={"course_code": project.course_code},
+                code, "This offering has no confirmed scheduling requirements.",
+                (meeting.block_id,), resource_id=unresolved.id, details={"course_code": unresolved.course_code},
             ))
             continue
         block = inputs.blocks.get(meeting.block_id)
@@ -382,7 +465,7 @@ def validate_timetable(inputs: SchedulingInputs, meetings: Iterable[Meeting]) ->
     clashes = _clashes(inputs, legal)
     hard.extend(clashes)
     hard_count += sum(len(clash.block_ids) - 1 for clash in clashes)
-    warnings = (*_input_warnings(inputs, rooms_used), *_alias_warnings(inputs, placed))
+    warnings = (*_input_warnings(inputs, rooms_used), *_room_coverage_warnings(inputs, placed), *_alias_warnings(inputs, placed))
     status = ValidationStatus.VERIFIED_FEASIBLE
     if hard:
         status = ValidationStatus.INVALID

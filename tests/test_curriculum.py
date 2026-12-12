@@ -17,6 +17,7 @@ from backend.scheduler.curriculum import (
     load_roadmap,
     normalize_course_code,
 )
+from tests._legacy_inputs import requires_legacy_inputs
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -24,6 +25,7 @@ ROADMAP = DATA / "curriculum" / "bscs-roadmap.official-2026.json"
 REAL = DATA / "fall-2026.real.json"
 
 
+@requires_legacy_inputs
 class CurriculumRoadmapTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -186,6 +188,8 @@ class CurriculumRoadmapTests(unittest.TestCase):
         self.assertEqual(ambiguous[0].title, "Elective 7")
         self.assertEqual(ambiguous[0].actual_offering_id, "O-111, O-112")
 
+
+class CourseCodeTests(unittest.TestCase):
     def test_course_code_normalization_handles_workbook_punctuation(self):
         self.assertEqual(normalize_course_code("CEN-122"), normalize_course_code("CEN 122"))
         self.assertEqual(normalize_course_code("GSC-121"), "GSC121")

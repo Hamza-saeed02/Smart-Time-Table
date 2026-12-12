@@ -8,6 +8,7 @@ import unittest
 from backend.scheduler.constraints import ValidationStatus
 from backend.scheduler.initial_timetable import ConstructionStatus, construct_initial_timetable, construct_real_timetable
 from backend.scheduler.inputs import build_inputs, load_inputs
+from tests._legacy_inputs import requires_legacy_inputs
 from tests.test_constraints import OfferingSpec, sample_records
 
 
@@ -16,6 +17,7 @@ SETTINGS = DATA / "scheduling-assumptions.json"
 LEGACY_ROOMS = {"G54": ("CEN 323", "PL1"), "G80": ("SEN 321", "NW-L")}
 
 
+@requires_legacy_inputs
 class InitialTimetableTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

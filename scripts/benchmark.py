@@ -14,7 +14,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.scheduler.constraints import validate_timetable
+from backend.scheduler.initial_timetable import GENERATION_MODES
 from backend.scheduler.inputs import load_inputs
+from backend.scheduler.objective import FITNESS_MODEL
 from backend.scheduler.optimizer import PreparedSolver, SearchConfig
 
 
@@ -30,30 +32,34 @@ def smaller(inputs):
                    unresolved_projects={})
 
 
-def experiment(seeds, generations, population):
+def experiment(seeds, generations, population, generation_mode="reference"):
     real, extended = (
         load_inputs(ROOT / "data" / name, ROOT / "data/scheduling-assumptions.json")
         for name in ("fall-2026.real.json", "fall-2026.experimental.json")
     )
     # Bound the number of fresh GA proposals including its initial population.
     sa_steps = (population - 1) * (generations + 1)
-    standard = SearchConfig(iterations=generations, population_size=population, temperature=0.22, cooling_rate=0.97)
+    standard = SearchConfig(
+        iterations=generations, population_size=population, temperature=0.22, cooling_rate=0.97,
+        generation_mode=generation_mode,
+    )
     variants = {
         "GA": ("ga", standard),
         "SA": ("sa", replace(standard, iterations=sa_steps)),
         "GA without mutation": ("ga", replace(standard, mutation_rate=0.0)),
         "SA faster cooling": ("sa", replace(standard, iterations=sa_steps, cooling_rate=0.85)),
     }
-    output = {"seeds": list(range(seeds)), "cases": {}}
+    output = {"fitness_model": FITNESS_MODEL, "seeds": list(range(seeds)), "cases": {}}
     for name, inputs in (("Real subset", smaller(real)), ("Bahria real", real), ("Extended experiment", extended)):
         solver = PreparedSolver(inputs)
-        baseline = solver.solve()
+        baseline = solver.solve(config=replace(standard, seed=0))
         source_findings = Counter(issue.code for issue in validate_timetable(inputs, inputs.published).hard_violations)
         case = dict(
             blocks=len(inputs.blocks), published_hard_findings=dict(source_findings),
-            preparation_seconds=solver.preparation_seconds, baseline_hard=baseline.validation.hard_violation_count,
+            preparation_seconds=baseline.preparation_seconds, baseline_hard=baseline.validation.hard_violation_count,
             baseline_soft=baseline.score.soft if baseline.score else None,
-            baseline_seconds=solver.initial.runtime_seconds, variants={},
+            baseline_penalties=asdict(baseline.score)["penalties"] if baseline.score else None,
+            baseline_seconds=baseline.initial_runtime_seconds, generation_mode=generation_mode, variants={},
         )
         for label, (algorithm, config) in variants.items():
             if name != "Bahria real" and label not in ("GA", "SA"):
@@ -64,7 +70,8 @@ def experiment(seeds, generations, population):
                 runs.append(dict(
                     seed=seed, status=result.status, hard=result.validation.hard_violation_count,
                     soft=result.score.soft if result.score else None, seconds=result.search_seconds,
-                    evaluations=result.evaluations, rejected=result.rejected,
+                    penalties=asdict(result.score)["penalties"] if result.score else None,
+                    evaluations=result.evaluations, rejected=result.rejected, proposals=result.proposals,
                     progress=[point.soft for point in result.progress],
                 ))
             case["variants"][label] = {"config": asdict(config), "runs": runs}
@@ -98,7 +105,7 @@ def convergence_svg(case):
         '<rect width="720" height="355" fill="#fff"/>',
         '<g font-family="system-ui,sans-serif" fill="#16343b">',
         '<text x="48" y="27" font-size="17" font-weight="bold">Bahria real — mean best soft penalty</text>',
-        '<text x="48" y="48" font-size="12">Lower is better · progress normalized to each search budget</text>',
+        '<text x="48" y="48" font-size="12">Student convenience fitness · progress normalized to each search budget</text>',
         '<path d="M70 66V260H679" stroke="#657d82" fill="none"/>',
     ]
     for i in range(5):
@@ -111,8 +118,9 @@ def convergence_svg(case):
         points = " ".join(f"{70 + 609 * i / size:.2f},{height(value):.2f}" for i, value in enumerate(values))
         svg.extend((f'<polyline stroke="{color}" stroke-width="2.4" fill="none" points="{points}"/>',
                     f'<text x="{48 + index * 163}" y="320" fill="{color}" font-size="12">{escape(name)}</text>'))
+    label = "seed 0 scratch constructor" if case.get("generation_mode") == "scratch" else "existing constructor"
     svg.extend(('<text x="65" y="281" font-size="11">0%</text><text x="650" y="281" font-size="11">100%</text>',
-                '<text x="48" y="340" font-size="11">Dashed line: existing constructor</text>', '</g></svg>'))
+                f'<text x="48" y="340" font-size="11">Dashed line: {label}</text>', '</g></svg>'))
     return "\n".join(svg) + "\n"
 
 
@@ -121,12 +129,14 @@ def main():
     parser.add_argument("--seeds", type=int, default=10)
     parser.add_argument("--generations", type=int, default=18)
     parser.add_argument("--population", type=int, default=9)
+    parser.add_argument("--starting-method", choices=GENERATION_MODES, default="reference")
     parser.add_argument("--output", type=Path, help="Write raw runs, settings and convergence as JSON")
     parser.add_argument("--plot", type=Path, help="Write a convergence plot as SVG")
     args = parser.parse_args()
     if args.seeds < 1 or args.generations < 1 or args.population < 2:
         parser.error("Use at least one seed and generation and a population of at least two")
-    output = experiment(args.seeds, args.generations, args.population)
+    print(f"Fitness model: {FITNESS_MODEL}")
+    output = experiment(args.seeds, args.generations, args.population, args.starting_method)
     if args.output:
         args.output.write_text(json.dumps(output, indent=2), encoding="utf-8")
     if args.plot:

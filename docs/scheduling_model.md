@@ -9,7 +9,7 @@ calendar is used. Bahria remains provisional pending confirmation of the inputs.
 
 ## 1. Scheduling entities
 
-Use either the [real dataset](../data/fall-2026.real.json) or the [experimental dataset](../data/fall-2026.experimental.json) with the [shared scheduling settings](../data/scheduling-assumptions.json). For the experimental run, add the synthetic teacher settings, group sizes, and contact requirements from `synthetic_scheduling`. The [data dictionary](data_dictionary.md) describes the stored fields and provenance; the teacher identity rule below governs solver inputs.
+The legacy experiments below used local Bahria datasets and shared scheduling settings. Those inputs are not distributed. To try the same scheduling engine, use the [synthetic example](../sample_data/university-demo/) or supply an authorised dataset in the [canonical profile format](profile_format.md).
 
 | Entity | Scheduling meaning |
 | --- | --- |
@@ -38,7 +38,7 @@ Use all **46 distinct real teacher labels** as separate resources, or **54** wit
 | `SYNTHETIC` experiment inputs | The additional offerings, groups, and instructors use their own labelled contact plans, enrollments, availability exceptions, and preferences. |
 | Unconfirmed inputs | Real teacher preferences are `null`. Approved teaching hours, Friday prayer and CSP/event windows, and most room locations are unavailable. Use explicit settings or approved changes when supplied. The Friday gap in the provisional grid does not identify an official break. |
 
-The penalty definitions, weights, and rescheduling priorities below are proposed modelling choices. See the [data assumptions](data_assumptions.md) and [audit](data_audit.md) for the origin of the input values.
+The penalty definitions, weights, and rescheduling priorities below are proposed modelling choices. The [academic report](exports/Smart-Time-Table-Generator-Assignment-3-Report.docx) documents the revision 3 data assumptions and verification limits.
 
 ## 2. Decision variables and domains
 
@@ -65,33 +65,116 @@ Calendar, availability, and clash checks cover every occupied period of every bl
 5. **Contact requirements and contiguity.** Place each required block exactly once with its prescribed length. For an offering with required lengths `[L_1, …, L_m]`, allocate exactly `m` blocks and `Σ L_i` weekly periods, preserving the individual lengths. For example, `[1, 2]` cannot be replaced with `[3]`. The observed three-period lab plan `[3]` occupies one consecutive block. Credits are retained separately; the contact patterns in the current settings are inferred from the workbook, pending confirmation.
 6. **Unresolved projects.** `O-088` and `O-097` (`FYP 400`) and `O-106` (`ESC 499`) have `null` contact plans and no room-type mapping. Retain and report them as unresolved; there is no decision variable or timetable entry for them. A missing plan for a timed lecture or lab is an input error, not permission to omit it.
 
+An institution can explicitly enforce preferred student teaching hours through
+`student_convenience.enforce_time_window` in its policies. The preferred hours
+are soft by default; workload, gaps, attendance, and consecutive-period
+preferences are always soft.
+
 ## 4. Soft constraints and penalties
 
-Calculate these nonnegative penalties on a **complete, feasible** timetable. Let `E(g, d)` be the open periods on day `d` allowed for group `g` under the run's calendar, independent of room and teacher availability. Let `B_L` be the set of lecture blocks, `Q = Σ_b L_b` the total teaching periods, and `m_o` the number of required blocks for offering `o`.
+Calculate these nonnegative penalties on a **complete, feasible** timetable. All
+scheduled sections contribute, including each section of a shared class. The
+section selected in the UI only changes the view. An eligible period is one the
+section is allowed to use under the calendar and any hard student-hours policy.
+The definitions below describe the `student-convenience-v1` experiment model;
+the Run screen uses the student week preferences described in §5.
 
-1. **Student gaps (`P_gap`).** For each group and day, count unoccupied slots in `E(g, d)` strictly between its first and last occupied slots. Sum over groups and days. Empty days, closed/missing periods, and the normal passing interval between adjacent periods contribute zero.
-2. **Consecutive lectures (`P_run`).** For each group and teacher separately, find maximal runs of back-to-back lecture blocks on the same day. Two blocks are back to back when the second starts one grid step after the first block's last occupied slot. A lab, free period, calendar gap, or day boundary ends a run. Count `max(0, k − 3)` for a run of `k` lecture blocks. A multi-period lecture counts as one block; a run can affect both a teacher and a group.
-3. **Teacher preferences (`P_pref`).** For each block, count covered slots in the fixed teacher's `avoid_slot_ids`, then sum. Each affected period incurs one unit. A teacher with `preferences: null` contributes zero and is reported as unknown. Hard unavailable slots are handled by the feasibility check.
-4. **Spread across days (`P_spread`).** For each offering and weekday with `n` of its blocks, add `max(0, n − 1)`. Single-block offerings have zero spread penalty; different sections and separately coded components are scored by their own offering IDs.
-5. **Daily teacher workload (`P_load`).** For each teacher `t` with teaching, let `Q_t` be their fixed weekly teaching periods. Let `D_t` be the days with at least one individually legal placement for any of their blocks, computed before timetable locks. If `load(t, d)` is their scheduled teaching periods on day `d`, their penalty is half the sum of `abs(load(t, d) − Q_t / |D_t|)` over `D_t`. Sum over teachers. This balances each teacher's daily load against their own weekly allocation; weekly totals come from the offering assignments.
-6. **Theory in the last slot (`P_late`).** Charge one per lecture block whose span covers the last slot in `E(g, d)`. This uses the day's eligible calendar, so a block that starts earlier can still incur the penalty. On Monday and Wednesday, for example, the provisional last slot is 16:30 for semester sections and 18:30 for the Allied group.
-7. **Room changes (`P_room`).** For each group, day, and component type, order its blocks of that type by start. Charge one when successive blocks in that list use different rooms, even if separated by a break or an intervening block of another type. This encourages reuse of lecture rooms and labs separately and does not charge the required transition between a lecture room and a lab. Room codes measure changes; there is no distance or building estimate for rooms with unknown locations.
+1. **Student gaps (`gaps`).** For each section/day, take the minutes of eligible
+   periods between the first class's start and the last class's finish and
+   subtract the teaching minutes already occupied. Passing time, closed periods,
+   lunch exclusions, and time before or after the day do not count. Moving an
+   equally compact day earlier or later doesn't improve the gap term by itself.
+2. **Consecutive teaching periods (`consecutive_periods`).** For each section,
+   charge one per period beyond three in a continuous run. A three-period lab
+   alone has no penalty. A free period, unlinked calendar interval, scheduled
+   no-teaching break, or day boundary ends a run. Ordinary passing time between
+   linked periods does not. Teacher runs are not counted here.
+3. **Student attendance days (`attendance_days`).** Charge for days beyond a
+   lower bound: the fewest days whose eligible-minute capacity could fit the
+   required teaching minutes. This bound comes from the calendar and placement
+   domains; it is not a promise that dependencies permit that many days. When
+   extra days are used, add half a day times the fractional shortfall on each
+   day below two average eligible periods of contact time.
+4. **Daily student workload (`student_workload`).** Use teaching minutes (sum of
+   the occupied periods' lengths, excluding passing time). Add half the sum of
+   the absolute deviations from that section's average across days it attends.
+   Add contact minutes over the preferred daily limit, if set. Otherwise add
+   each active day's contact minutes times its fraction of eligible minutes
+   occupied. This penalizes densely packed days even if their loads are equal.
+5. **Student start and finish times (`preferred_hours`).** Add minutes before
+   the preferred start and after the preferred finish using each section/day's
+   actual first start and last finish. Unconfigured bounds contribute nothing.
+   This replaces the old last-slot lecture heuristic.
+6. **Teacher preferences (`teacher_preferences`).** For each assigned teacher,
+   count occupied periods in their avoid list. Missing preferences contribute
+   zero. Unavailability is enforced separately as a hard constraint.
+7. **Spread across days (`spread`).** For each offering, charge for repeated
+   sessions on the same day after the first. This is distinct from the number of
+   trips a whole section makes; its lower weight allows compact timetables to
+   trade against spreading one course's instruction.
+8. **Daily teacher workload (`teacher_workload`).** For each teacher, compute
+   half the sum of absolute deviations from their mean over days with legal
+   placements. This uses teaching periods on a uniform grid, or elapsed minutes
+   for mixed/duration-based plans. It measures staffing, not section workload.
+9. **Room changes (`room_changes`).** Count room switches between successive
+   sessions of the same component type for each section/day, including classes
+   separated by breaks. This measures student movement, not differences from
+   the imported timetable.
 
 ## 5. Fitness, weights, and feasibility
 
-For a feasible candidate, minimize `Soft(x) = Σ_i w_i × (P_i / U_i)`. The `U_i` are fixed upper bounds for the given run, so each term lies between zero and its listed weight. When a bound is zero its contribution is zero. These are proposed starting weights, totaling 100 points:
+For a feasible candidate, minimize `Soft(x) = Σ_i w_i × (P_i / U_i)`. `P_i` is
+the raw penalty and `U_i` is a fixed upper bound for the run. A zero bound gives
+zero points. The default weights total 100; profile `soft_weights` and explicit
+run weights can override them.
 
 | Penalty | Weight `w_i` | Normalizer `U_i` |
 | --- | ---: | --- |
-| Student gaps | 25 | Sum of the sizes of `E(g, d)` across groups and days |
-| Consecutive lectures | 15 | Twice the number of lecture blocks (one teacher and one group check) |
-| Teacher preferences | 15 | Total periods of blocks taught by teachers with nonempty avoid lists |
-| Spread across days | 15 | Sum of `max(0, m_o − 1)` across offerings |
-| Daily teacher workload | 15 | `Q` |
-| Theory in the last slot | 5 | Number of lecture blocks |
-| Room changes | 10 | Number of required blocks |
+| Student gaps | 25 | Eligible teaching minutes minus compulsory contact minutes (minimum across legal placements), summed across sections |
+| Consecutive teaching periods | 16 | Maximum occupied periods summed over required section/session pairs |
+| Student attendance days | 16 | Maximum possible trips minus the lower bound, plus up to half a day per trip where extra trips are possible |
+| Daily student workload | 10 | Twice the maximum weekly contact minutes summed across sections |
+| Student start and finish times | 8 | Maximum possible early and late minutes from the eligible calendar |
+| Teacher preferences | 8 | Maximum occupied periods for teachers with nonempty avoid lists |
+| Spread across days | 5 | Sum of `max(0, required sessions − 1)` across offerings |
+| Daily teacher workload | 7 | Maximum weekly teaching load summed across teachers |
+| Room changes | 5 | Number of required section/session pairs |
 
-Students benefit from less idle time and fewer room switches, so gaps carry the largest weight. Teachers benefit from fewer long runs, respected preferences, and steadier daily loads; the department benefits from spreading repeated instruction, while scheduling staff need the flexibility to use rooms that fit. Compact student days can conflict with staff preferences and workload balance. Report each raw penalty, its weighted contribution, and preference data coverage. Real teacher preferences are currently unknown, so their weight contributes zero in the real run and is left unallocated. Compare algorithms on the same inputs and weights; report any weight sensitivity separately.
+Gaps carry the most weight because they lengthen time on campus. Long runs and
+extra trips are the next priorities. Load and preferred hours counter the
+incentive to overpack days without turning either into a mandatory limit.
+The two teaching perspectives remain separate: an improvement for students
+can trade against course spread or teacher workload. Compare solvers on the
+same inputs, policy, weights, and proposal budgets. Archived reports with
+seven components use the earlier fitness formula; their numerical scores are
+not comparable with new runs.
+
+### Student week preferences on the Run screen
+
+Interactive generation uses `student-convenience-v2`. Each day with exactly
+one meeting for a section costs one point; a multi-period lab still counts
+as one meeting. The remaining weights are divided by one plus their sum, so
+their combined score is less than one point. This gives one-class days
+priority even when avoiding one requires a late finish. The Results view
+shows remaining one-class days and late finishes for the selected section.
+
+If the profile supplies no preferred finish or daily teaching target, use
+16:30 and 240 contact minutes, respectively, for scoring. An explicit start
+at or after 16:30 suppresses that default finish. Estimate the number
+of attendance days by filling the available days up to that daily target,
+subject to each day's calendar capacity. Compact weeks can therefore be
+favoured for light loads while heavier loads can spread out; contact minutes
+above the daily target and imbalance across active days both add penalties.
+Workload and preferred hours each have a default relative weight of 24,
+unless overridden. GA and SA can propose relocations that improve the student
+penalties for the affected sections. They can also move two meetings together
+to open an extra day for a heavy week without creating a one-class day for
+that section. The same hard validator applies to every run.
+The Run screen defaults to Scratch with Simulated Annealing and a 240-proposal
+budget. If the term has a published timetable, Reference is available under
+**Advanced settings**.
+Repair still ranks timetable disruption first. The comparison lab and the
+assignment study runner use `student-convenience-v1` for reproducibility.
 
 ### Shared hard-constraint validation
 
@@ -105,7 +188,7 @@ If no validated timetable is found, report that outcome and the known blockers. 
 
 ## 6. Common representation for GA and SA
 
-For each comparison case, both algorithms use the same dataset snapshot, effective settings and approved overrides, ordered meeting-block vector keyed by stable block IDs, hard constraints and validator, and all seven soft penalties with their formulas, normalizers, and weights. Rescheduling cases also use the same published baseline, mandatory corrections, and disruption objective. Both can propose a relocation, a room-only change, or a swap of start slots. A swap recomputes each block's own span and legal room options while each teacher stays with their offering. A candidate enters the search only after passing the shared validator, with repair if needed.
+For each comparison case, both algorithms use the same dataset snapshot, effective settings and approved overrides, ordered meeting-block vector keyed by stable block IDs, hard constraints and validator, and the same soft penalties, normalizers, and weights. Rescheduling cases also use the same published baseline, mandatory corrections, and disruption objective. Both can propose a relocation, a room-only change, or a swap of start slots. A swap recomputes each block's own span and legal room options while each teacher stays with their offering. A candidate enters the search only after passing the shared validator, with repair if needed.
 
 | Algorithm | Candidate generation and modification |
 | --- | --- |
@@ -143,7 +226,7 @@ Among timetables with `H = 0`, minimize `(D_optional, D_optional_time, D_optiona
 - `D_optional_time` is the number with an optional change to the weekly start.
 - `D_optional_room` is the number with an optional change to the room.
 
-This favors preserving meeting times when repairs change the same number of meetings. Teacher and duration differences are reported when the corresponding inputs change; neither is an optimization term. An equivalent scalar cost for both algorithms is `((D_optional × K + D_optional_time) × K + D_optional_room) + Soft / 101`, where `K` is the number of matched blocks plus one. The soft score breaks ties after optional disruption. Report the best feasible repair found without claiming a global minimum unless it is established.
+This favors preserving meeting times when repairs change the same number of meetings. Teacher and duration differences are reported when the corresponding inputs change; neither is an optimization term. An equivalent scalar cost for both algorithms is `((D_optional × K + D_optional_time) × K + D_optional_room) + Soft / (1 + Σ weights)`, where `K` is the number of matched blocks plus one. The soft score breaks ties after optional disruption. Report the best feasible repair found without claiming a global minimum unless it is established.
 
 ## 8. Worked examples from the real dataset
 
@@ -173,4 +256,4 @@ Applying the representation to the actual workbook bookings:
 | Soft-policy and disruption priorities | Confirm whether consecutive lectures should be counted as blocks or periods, how compulsory breaks affect gaps, and whether the provisional weights and repair tie-breaks reflect department priorities. |
 | Benchmark scope | Confirm whether the 101-code target includes the two project codes (the extended instance has 99 timed codes) and whether four synthetic semester sections meet the 16-section requirement. |
 
-See [unresolved data questions](unresolved_questions.md) for the related source and advisor decisions.
+See the limitations section of the [academic report](exports/Smart-Time-Table-Generator-Assignment-3-Report.docx) for unresolved data and advisor decisions.

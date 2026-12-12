@@ -19,6 +19,15 @@ class FieldChange:
 
 
 @dataclass(frozen=True)
+class PlacementComparison:
+    compared_meetings: int
+    changed_meetings: int
+    day_changes: int
+    time_changes: int
+    room_changes: int
+
+
+@dataclass(frozen=True)
 class ReschedulingChanges:
     mandatory_corrections: tuple[FieldChange, ...]
     optional_changes: tuple[FieldChange, ...]
@@ -28,6 +37,7 @@ class ReschedulingChanges:
     total_changed_meetings: int
     added_blocks: tuple[str, ...]
     removed_blocks: tuple[str, ...]
+    comparison: PlacementComparison | None = None
 
 
 def _snapshot(inputs, meetings):
@@ -128,8 +138,13 @@ def compare_rescheduling(
     mandatory = []
     optional = []
     changed = set()
+    day_changes = time_changes = room_changes = 0
     for old_id, new_id in sorted(matches.items()):
-        old, new = _attributes(before[old_id]), _attributes(after[new_id])
+        original_assignment, new_assignment = before[old_id], after[new_id]
+        day_changes += original_assignment.time.weekday != new_assignment.time.weekday
+        time_changes += original_assignment.time.start != new_assignment.time.start
+        room_changes += original_assignment.room_code != new_assignment.room_code
+        old, new = _attributes(original_assignment), _attributes(new_assignment)
         for name, original in old.items():
             if original == new[name]:
                 continue
@@ -137,9 +152,10 @@ def compare_rescheduling(
             change = FieldChange(new_id, old_id, old_inputs.blocks[old_id].source_cell, name, original, new[name], reasons)
             changed.add(new_id)
             (mandatory if reasons else optional).append(change)
+    comparison = PlacementComparison(len(matches), len(changed), day_changes, time_changes, room_changes) if matches else None
     return ReschedulingChanges(
         tuple(mandatory), tuple(optional), len({change.block_id for change in optional}),
         sum(change.field == "weekly_start" for change in optional),
         sum(change.field == "room" for change in optional), len(changed),
-        tuple(sorted(after.keys() - matched_new)), tuple(sorted(before.keys() - matches.keys())),
+        tuple(sorted(after.keys() - matched_new)), tuple(sorted(before.keys() - matches.keys())), comparison,
     )

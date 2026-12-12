@@ -7,6 +7,7 @@ import unittest
 from backend.scheduler.constraints import ValidationStatus, validate_timetable
 from backend.scheduler.inputs import Meeting, load_inputs
 from backend.scheduler.rescheduling import compare_rescheduling
+from tests._legacy_inputs import requires_legacy_inputs
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -14,6 +15,7 @@ SETTINGS = DATA / "scheduling-assumptions.json"
 LEGACY_ROOMS = {"G54": ("CEN 323", "PL1"), "G80": ("SEN 321", "NW-L")}
 
 
+@requires_legacy_inputs
 class PublishedTimetableTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
